@@ -1,0 +1,287 @@
+Phaistos for Mac (Apple silicon): build kit
+===========================================
+
+Kit made on 28 November 2026 by Ingenium's builder, from the Mac app's files
+(the 3.12 build files of DevGroup2313/Ingenium-Mac-Mini, stored in this page
+on 15 October 2026).
+
+IN BRIEF
+
+1. Way A (the easy one): let GitHub build the Mac apps. Upload this kit to a
+   new private repository; the apps then wait on the repository's Releases
+   page (section 3). GitHub builds two apps, one after the other: one for
+   Intel Macs and one for Macs with Apple silicon (M1 or newer, such as a Mac
+   mini). Both need macOS 13.3 or newer. For a Mac mini, take the Apple
+   silicon one.
+2. Way B: build the app on the Mac itself by double-clicking Build Mac
+   App.command (section 4). This also suits older macOS versions, because it
+   compiles the engine for the Mac it runs on.
+
+1. WHAT THIS KIT IS
+
+This kit builds Phaistos (app id com.yannieforest.phaistos) as a Mac app: the
+page you made in Ingenium's Build editor, in its own window with its own name
+and its own data folder, so it never touches Ingenium's. It carries no
+built-in model.
+
+2. WHAT IS IN THIS KIT
+
+Item | Purpose
+START_HERE.html and START_HERE.txt | This guide, as a web page and as plain
+    text
+Phaistos-for-Mac/ | Everything GitHub (Way A) or the build script (Way B)
+    needs: 38 files
+Phaistos-for-Mac/phaistos.html | The whole app's page in one file
+Phaistos-for-Mac/app.json | Who the app is: its name, its id and its data
+    folder
+Phaistos-for-Mac/desktop_model.json | The built-in model and its checksum
+    (none for this app)
+Phaistos-for-Mac/.github/workflows/build-mac.yml | The cloud build (Way A).
+    Finder hides this folder; section 3 shows it.
+Phaistos-for-Mac/Build Mac App.command | The build script for Way B
+Phaistos-for-Mac/tools/ | The build steps: the engine, the model, finishing
+    the app, publishing
+build_file_copy/build-mac.yml.txt | A visible copy of the cloud build file, in
+    case the hidden folder is missed
+
+3. WAY A: LET GITHUB BUILD IT
+
+A1. Create the repository
+
+1. Sign in at github.com. Click + at the top right, then New repository.
+2. Give it a name, for example phaistos-mac.
+3. Choose Private, so only you can see the files. Keep it private.
+4. Leave the other settings as they are and click Create repository.
+
+A2. Unzip the kit and show the hidden folder
+
+1. Double-click the kit's zip file. Open the folder Phaistos-for-Mac.
+2. In Finder, press Command, Shift and . (full stop) together. The hidden
+   folder .github appears. Press the same keys again later to hide it.
+
+A3. Upload the files
+
+1. On the new repository's page, click uploading an existing file.
+2. Select everything inside Phaistos-for-Mac, including .github, and drag it
+   onto the page.
+3. Wait until every file is listed, then click Commit changes.
+
+If the page refuses the .github folder, create the file by hand: click Add
+file, then Create new file, type .github/workflows/build-mac.yml as its name,
+paste the contents of build_file_copy/build-mac.yml.txt, and click Commit
+changes.
+
+A4. Watch the build
+
+Click Actions. The run "Build Phaistos for Mac" starts by itself. It builds
+the Intel app first and then the Apple silicon app. The first build of each
+compiles its engine and takes about 15 to 25 minutes; later builds take the
+engine from GitHub's build cache and take about 6 to 12 minutes each. Since
+version 3.2 the first build also compiles llama.cpp's trainer once (for Train
+a small model from zero), which adds a few more minutes. These times are
+estimates. A green tick means the app was built and passed its test: its
+engine had to start.
+
+A5. Download and open the app
+
+1. Click Releases (on the right of the repository's main page), then the
+   newest release.
+2. Download Phaistos-Mac-Apple-Silicon.zip, the app alone (about 30 MB), which
+   is quick to download and unzip. The Mac-Intel files on the same page are
+   for Intel Macs.
+3. Double-click the zip, then drag Phaistos.app to Applications.
+4. Open it as section 5 describes.
+
+Build minutes
+
+On a private repository, GitHub's free plan includes 2,000 build minutes a
+month, and every minute on a Mac counts ten times. Each build makes two apps,
+so the first build uses roughly 300 to 500 of the 2,000 and later builds
+roughly 120 to 240. These are estimates. GitHub removes a build cache that has
+not been used for about a week, so a build after a longer pause compiles the
+engine again and costs as much as the first. A change to these guides starts
+no build. These are GitHub's terms at the time of writing and may change; the
+billing section of your GitHub account settings shows the current ones.
+
+4. WAY B: BUILD IT ON THIS MAC
+
+What you need
+
+* Apple's free command line tools. They bring Python 3 and the compiler the
+  engine needs. The script checks for them first: if they are missing, macOS
+  offers to install them; click Install, wait until it finishes, then run the
+  script again. A Python from https://www.python.org/downloads/ works too, but
+  is not needed.
+* An internet connection for the first build: it downloads the build tools,
+  the engine's source (about 30 MB) once, and keeps them.
+
+Steps
+
+1. Move the folder Phaistos-for-Mac to a place you keep, for example
+   Documents.
+2. Double-click Build Mac App.command. A Terminal window opens and prints each
+   step. The first build compiles the engine (about 5 to 15 minutes); in
+   GitHub's test on an Intel Mac with macOS 15 the whole first build took
+   about 12 minutes. It then compiles llama.cpp's trainer, for Train a small
+   model from zero; on a 4-core Linux computer this took about 2.5 minutes, so
+   expect a few minutes on a Mac (an estimate). If the trainer does not
+   compile, the app is still built; only that lesson is missing.
+3. At the end the script tests the app's engine and places Phaistos.app on
+   your Desktop. On a Mac with Apple silicon it builds the Apple silicon app,
+   with Metal.
+
+If the script will not start
+
+macOS may refuse the script itself. The route that always works: open
+Terminal, type cd and a space, drag the folder Phaistos-for-Mac onto the
+window, press Return, then type bash "Build Mac App.command" and press Return.
+MACOS_IF_BLOCKED.txt describes two more routes.
+
+5. OPENING THE APP THE FIRST TIME
+
+The app has not been through Apple's paid checking service, so macOS may
+refuse to open it the first time. Open System Settings, then Privacy &
+Security, scroll down, and click Open Anyway beside the note about the app. On
+some macOS versions, right-clicking the app and choosing Open works instead.
+Apple has changed these steps over time, so the wording on your Mac may
+differ.
+
+To take screenshots from the app's + menu, macOS asks once for Screen
+Recording permission (System Settings, Privacy & Security). If a screenshot
+shows only the desktop background, allow the app there and open it again.
+
+6. ADDING MODELS
+
+Your own models. On the Models page, click the box that says Drop a model file
+here, or click to choose. The Mac's own file window opens; choose .gguf files.
+Each file is linked where it already is: nothing is copied, and removing a
+model from the app never deletes the file. If Ollama is installed, the same
+page offers the models Ollama has downloaded.
+
+As a rough guide (an estimate), a model needs about its file size in memory
+plus a little more for its Memory setting. The Models page shows whether each
+model is likely to fit. On a Mac mini with 16 GB, models up to about 9 GB on
+disk fit, with room left for the Mac itself.
+
+7. THIS MAC AND THE PHONE AND TABLET APPS
+
+The Fire, iPhone and iPad apps are built on GitHub from their own kits. This
+Mac helps with uploading those kits (show the hidden .github folder as in
+section 3) and with installing the iPhone and iPad app with Sideloadly.
+
+Lending this Mac's models to your other devices. In Phaistos, Settings, Your
+models on every device, switch on Share this computer's models. It shows an
+address and a pairing code; enter them on the laptop, tablet or phone in the
+same card, under Use another computer's models, and press Connect. That
+device's chat then uses this Mac's models over your home Wi-Fi, from another
+room. Keep Phaistos open here; while sharing is on, the Mac does not go to
+sleep by itself. If the Mac asks whether Phaistos may accept incoming
+connections or find devices on your local network, allow it. Nothing leaves
+your home network, and only devices with the code are answered.
+
+9. IF SOMETHING GOES WRONG
+
+Problem | What to do
+The cloud build shows a red cross | Click the run, then the failed step; its
+    last lines name the cause. A failed test publishes nothing.
+The build script stops early | It writes everything to build_log.txt in the
+    folder and shows the last lines. The usual causes: no connection, missing
+    command line tools, or a Python that is too new for the build tools
+    (install 3.12 or 3.13 beside it, or remove the newer one from the path). A
+    missing icon never stops it: the app is then built with the plain icon.
+The engine does not compile on this Mac | The app is built anyway and uses the
+    slower engine inside the page. The log above the message says why.
+The app window stays empty or closes at once | The app writes
+    phaistos_crash.log beside itself when something fails.
+macOS refuses a file | See MACOS_IF_BLOCKED.txt.
+
+10. WHAT WAS AND WAS NOT CHECKED
+
+Version 3.6 (14 October 2026): the desk is never lost again. A window that
+opens with an empty store (after an update, or at a new address while an older
+copy is still open) takes the desk kept on disk instead of writing its empty
+one over it; the desk on disk keeps a copy each day and before any save that
+would suddenly shrink it; Settings, Data on this device, Find earlier desks
+lists those copies and the desks the web view still holds from an earlier
+address, and restores one. Using another computer's models: Find my other
+computers searches the home network, and a failed connection says why (on a
+Mac, the Local Network permission in Privacy & Security). Tested in Chromium
+on Linux with a stand-in for the desktop bridge. Version 3.5 (14 October
+2026): a saved conversation shows its keys, Edit, document cards and times
+from the moment the app opens (before, they came only after a new message); a
+round arrow takes the chat to its newest message; each message and reply keeps
+its time; Fast answers without thinking first on the models on this device;
+spreadsheets and slide decks made in the chat; the app library; Memory; About
+lists what is running; and the icon is drawn the same size as Carpe Diem's.
+Tested in Chromium and WebKit on Linux. When these notes were written, GitHub
+had not yet built 3.5 for this device. Version 3.4 (13 October 2026) adds
+Lector (a whole app or long document read with your own model), documents made
+in the chat (Word, PDF, Markdown), apps and games that run beside the chat and
+become installable apps, Edit, Try again and versions, and model settings from
+the house tiles and the chat menu. These were tested in Chromium on Linux.
+When these notes were written, GitHub had not yet built 3.4 for this device;
+the paragraph that follows describes 3.3. Version 3.3 (13 October 2026) was
+built and tested on GitHub on 13 October 2026 (build 3.3.20261013.2), for
+Intel Macs and for Macs with Apple silicon: each build's own test passed (the
+app's own engine answered a question with a built-in model) before the apps
+were published on the Releases page. What changed since, and was tested in
+Chromium on Linux only: the Code view opens a large page at once (it froze
+before); the chat fills the window, can be pulled longer and matches the live
+preview beside it; the side buttons move as Carpe Diem's; hover cards and
+previewed pages read correctly at night. The app's window has not been opened
+on a real Mac by me; the owner's own Mac is the test that counts. Version 3.2
+(10 October 2026) has not been built on GitHub yet: GitHub's build machines
+were not available when this kit was made, so these build files have not been
+run in the cloud for 3.2, and no 3.2 app has been tested on a Mac. What was
+checked for 3.2, on a Linux computer: the app's own code trained a small model
+from zero with llama.cpp's trainer (release b11321, compiled with this kit's
+own settings): two passes over about 27,000 characters took about 8 seconds,
+the loss fell after each pass, and the app's engine then continued a sentence
+with the trained model; the Train a small model from zero lesson passed 21
+checks against the real trainer and engine, including training further and
+closing its window while it trains; the app's page passed its tests in
+Chromium on Linux, with the real engine (llama.cpp) running LFM2.5 1.2B
+Instruct where a model was needed: Ingenium's ten rules reach every model's
+instructions (20 checks) and come before the person's own layer (9 checks);
+tooltips above each control, in each page's own colours and font (15 checks);
+the new sticky note papers, Lavender first, with their names (7 checks);
+pasting from outside through the edit panel (12 checks, with a stand-in for
+the app's clipboard); the first reply no longer waits for the instructions (5
+checks); building your own AI on top of a model (18 checks); the model lineup
+for each device (45 checks); Support (33 checks); the first-start downloads
+(24 checks); and the guided tour (22 checks). The converter turned LFM2.5 350M
+and Gemma 3 270M into F16, Q8_0 and Q4_K_M files identical byte for byte to
+those of llama.cpp's own converter and quantizer, in the browser, the Fire app
+and the computer app (27 checks each), and both converted models answered
+correctly. The trainer has not yet been compiled on a Mac (on Apple silicon it
+is built for the processor, without the graphics chip), and the edit panel's
+clipboard code has not been run on a Mac. The last build that passed on GitHub
+is version 3.1: The Mac app for Apple silicon was built and tested on GitHub
+on 9 October 2026 (build 3.1.20261009.13, at commit 9a1d9c4, on one of
+GitHub's Apple silicon Macs with macOS 15): with no window open, its engine
+ran on the machine's graphics chip, loaded LFM2.5 1.2B Instruct, answered
+"Paris" to "What is the capital of France?", refused a request without the
+session's key, and Qwen3.5 2B thought before answering "Is 91 a prime
+number?". The build checked every program file in the app and found none that
+needs a macOS newer than 13.3, and the app alone, without its models (about 29
+MB), started and ran its engine. Lending its models: the app opened its door
+on the network (192.168.64.2, port 17860), refused a wrong pairing code, and
+answered "Paris" through the door, its first word arriving after about 0.63
+seconds. With Velox's speed-up file the same coding answer came at 30.5 tokens
+a second, against 21.1 before it and 22.7 after it without the file (about 34%
+faster than the faster run without it; 168 of 219 guesses taken; the same
+reply); earlier builds measured about 29%, 37% and 30%. GitHub's machine is a
+virtual Mac, so speeds there say little about a real Mac mini, and its door
+was reached from the same machine, not from another device. This build is
+version 3.1 and carries the look approved on 9 October 2026: chat bubbles that
+rise into place with a small spring when they first appear, lift under the
+pointer and breathe gently while an answer is being written (minimal motion
+and the system's reduce-motion setting turn this off); the raised 3D look with
+light shadows; and no purple glow around the door's seal, the purple keys or
+the app's icon, by day or by night. The look was checked in Chromium on Linux
+in day and night, on a computer screen and a phone screen. The guided tour (22
+checks), Support (33 checks), the first-start downloads (24 checks) and the
+live thinking view (10 checks) were tested again in Chromium on Linux on this
+page. The app has not been opened on a real Mac with Apple silicon, and the
+larger models Magister and Faber (Qwen3.5 9B, Mellum2 12B-A2.5B) were not run
+in that build; the app installs them on request.

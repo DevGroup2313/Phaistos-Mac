@@ -1,0 +1,16 @@
+# made by the builds; never committed
+build/
+dist/
+.buildenv/
+engine/macos-*/
+models/
+*.app/
+build_log.txt
+selftest.json
+/phaistos.iconset/
+/android_icons/
+__pycache__/
+phaistos_crash.log
+phaistos_diag.txt
+# the ten sizes inside phaistos.icns (iconutil -c iconset makes them again)
+/icons/phaistos.iconset/
