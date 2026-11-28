@@ -113,7 +113,7 @@ DEFAULT_WIDTH = 1180
 DEFAULT_HEIGHT = 820
 MIN_WIDTH = 380      # the app works down to a narrow width
 MIN_HEIGHT = 560
-ACCENT_AMETHYST = "#6a3fb5"   # the Ingenium jewel purple
+WINDOW_COLOUR = "#fbf8f0"   # Phaistos's soft yellow, behind the page while it opens (never purple)
 
 
 def tell_user(text, title=None):
@@ -4613,7 +4613,7 @@ def _make_window(webview, api, app_url, app_html_path):
         width=DEFAULT_WIDTH,
         height=DEFAULT_HEIGHT,
         min_size=(MIN_WIDTH, MIN_HEIGHT),
-        background_color=ACCENT_AMETHYST,
+        background_color=WINDOW_COLOUR,
         confirm_close=False,
         text_select=True,
         js_api=api,
@@ -4894,7 +4894,7 @@ def main():
     # Create the native window pointing at the local HTML file. Because the file
     # is loaded from disk, everything runs offline with no server involved.
     # background_color tints the native window behind the page. It is what shows
-    # during load, so the window reads as Ingenium amethyst rather than grey.
+    # during load, so the window reads as Phaistos's soft yellow rather than grey.
     try:
         from pathlib import Path
         app_url = Path(app_html).as_uri()
