@@ -4592,6 +4592,85 @@ def _page_mark(path):
         return str(int(time.time()))
 
 
+# 29 November 2026, her words: "I want Phaistos' windows to always remember the last size they were on my device and open in
+# that same size everytime unless I change it ... give it the same treatment that Ingenium has": Ingenium's own memory of its window, as it is
+_WINDOW_ASKED = []  # the size the main window was opened at
+
+
+def _window_file():
+    """window.json, beside the web view's stored session"""
+    try:
+        d = storage_dir()
+        return os.path.join(os.path.dirname(d), "window.json") if d else None
+    except Exception:
+        return None
+
+
+def _window_start(webview):
+    """The main window's first size: as it was last left; else most of the screen it opens on."""
+    try:
+        p = _window_file()
+        if p and os.path.isfile(p):
+            with open(p, encoding="utf-8") as fh:
+                o = json.load(fh)
+            w, h = int(o.get("w", 0)), int(o.get("h", 0))
+            if w >= MIN_WIDTH and h >= MIN_HEIGHT:
+                try:  # a size left on a larger display still fits this one
+                    sc = webview.screens[0]
+                    w, h = min(w, int(sc.width)), min(h, int(sc.height))
+                except Exception:
+                    pass
+                return w, h
+    except Exception:
+        log_problem("window: the size it was left at could not be read")
+    try:
+        sc = webview.screens[0]
+        return min(int(sc.width), max(DEFAULT_WIDTH, int(sc.width * 0.86))), min(int(sc.height), max(DEFAULT_HEIGHT, int(sc.height * 0.86)))
+    except Exception:
+        return DEFAULT_WIDTH, DEFAULT_HEIGHT
+
+
+def _window_keep(window, start=None):
+    """Keeps the window's size in window.json, a moment after it last changed.
+
+    The size is kept as it is asked for at the next start. On a Mac the size a window
+    reports takes in its title bar, which the size it is opened at does not, so the
+    difference seen as it first shows is taken off; else it would grow at every start."""
+    st = {"t": None, "dw": 0, "dh": 0}
+
+    def measure():
+        try:
+            if not start or not window.events.shown.wait(20):
+                return
+            time.sleep(0.6)
+            dw, dh = int(window.width) - int(start[0]), int(window.height) - int(start[1])
+            st["dw"], st["dh"] = (dw if 0 <= dw <= 80 else 0), (dh if 0 <= dh <= 80 else 0)
+        except Exception:
+            pass
+    threading.Thread(target=measure, daemon=True).start()
+
+    def save():
+        try:
+            p = _window_file()
+            w, h = int(window.width) - st["dw"], int(window.height) - st["dh"]
+            if p and w >= MIN_WIDTH and h >= MIN_HEIGHT:
+                with open(p, "w", encoding="utf-8") as fh:
+                    json.dump({"w": w, "h": h}, fh)
+        except Exception:
+            pass
+
+    def on_resized(*_a, **_k):
+        if st["t"]:
+            st["t"].cancel()
+        st["t"] = threading.Timer(0.8, save)
+        st["t"].daemon = True
+        st["t"].start()
+    try:
+        window.events.resized += on_resized
+    except Exception:
+        log_problem("window: this web view reports no resizing; its size is not remembered")
+
+
 def _make_window(webview, api, app_url, app_html_path):
     """The main window, in one place so its creation can be guarded.
 
@@ -4609,9 +4688,11 @@ def _make_window(webview, api, app_url, app_html_path):
     made from the page itself, and the native engine. Work saved before is
     restored from the copy the app keeps on disk.
     """
+    start_w, start_h = _window_start(webview)
+    _WINDOW_ASKED[:] = [start_w, start_h]
     common = dict(
-        width=DEFAULT_WIDTH,
-        height=DEFAULT_HEIGHT,
+        width=start_w,
+        height=start_h,
         min_size=(MIN_WIDTH, MIN_HEIGHT),
         background_color=WINDOW_COLOUR,
         confirm_close=False,
@@ -4940,6 +5021,10 @@ def main():
         api = IngeniumApi(app_url)
     try:
         window = _make_window(webview, api, app_url, app_html)
+        try:
+            _window_keep(window, _WINDOW_ASKED[:] or None)   # the size it is left at is the size it opens at next time
+        except Exception:
+            log_problem("window: its size could not be kept", sys.exc_info())
     except BaseException:
         # Creating the window can fail on its own, before start() is reached.
         # There is no browser fallback: the window IS the app here.
