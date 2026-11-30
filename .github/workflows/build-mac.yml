@@ -123,7 +123,7 @@ jobs:
           python3 tools/prepare_desktop_model.py "$RUNNER_TEMP/models" ${{ matrix.models }}
 
       - name: Install the build tools
-        run: python3 -m pip install --disable-pip-version-check pyinstaller==6.22.3 pywebview==6.2.1 certifi
+        run: python3 -m pip install --disable-pip-version-check pyinstaller==6.22.3 pywebview==6.2.1 certifi dulwich==0.22.8 cryptography==48.0.1
 
       - name: The edit panel's clipboard (R78), copied and pasted through the app's own code
         continue-on-error: true
@@ -155,7 +155,7 @@ jobs:
         run: |
           # the build number: the version, the day and this repository's run number;
           # the app shows it in About (stamped into the page) and macOS in Get Info
-          V="3.12.$(date -u +%Y%m%d).${{ github.run_number }}"
+          V="3.7.$(date -u +%Y%m%d).${{ github.run_number }}"
           echo "INGENIUM_VERSION=$V" >> "$GITHUB_ENV"
           python3 tools/stamp_build.py phaistos.html "$V"
           INGENIUM_VERSION="$V" python3 -m PyInstaller --noconfirm --clean phaistos.spec
