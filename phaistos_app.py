@@ -16681,12 +16681,12 @@ def _self_refusal_html(st):
     return ("""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Phaistos did not open</title><style>
 :root{color-scheme:light;--bg1:#f2f2f1;--bg2:#e1e0de;--card:#fff;--card2:#faf8fd;--ink1:#242424;--ink2:#4e4e4e;--ink3:#727272;--line:rgba(36,36,36,.1);
---vio:#cea138;--vio2:#474745;--well:rgba(36,36,36,.04);--lav:#f2f2f1;--lavc:#3d3d3c;
---sh:0 1px 1px rgba(41,41,40,.18),0 4px 8px rgba(41,41,40,.12),0 14px 30px rgba(41,41,40,.14),0 30px 60px rgba(41,41,40,.12);
---key:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -3px 5px rgba(48,48,47,.16),0 1px 1px rgba(41,41,40,.3),0 3px 4px rgba(41,41,40,.24),0 6px 9px rgba(41,41,40,.18);
---keyhi:inset 0 1.5px 0 #fff,inset 0 -3px 5px rgba(48,48,47,.14),0 3px 4px rgba(41,41,40,.24),0 9px 16px rgba(41,41,40,.2),0 16px 26px rgba(41,41,40,.14)}
+--vio:#bfa46f;--vio2:#475973;--well:rgba(36,36,36,.04);--lav:#f2f2f1;--lavc:#3c4c65;
+--sh:0 1px 1px rgba(36,50,70,.18),0 4px 8px rgba(36,50,70,.12),0 14px 30px rgba(36,50,70,.14),0 30px 60px rgba(36,50,70,.12);
+--key:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -3px 5px rgba(44,59,81,.16),0 1px 1px rgba(36,50,70,.3),0 3px 4px rgba(36,50,70,.24),0 6px 9px rgba(36,50,70,.18);
+--keyhi:inset 0 1.5px 0 #fff,inset 0 -3px 5px rgba(44,59,81,.14),0 3px 4px rgba(36,50,70,.24),0 9px 16px rgba(36,50,70,.2),0 16px 26px rgba(36,50,70,.14)}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg1:#1c1c1c;--bg2:#2d2d2d;--card:#2c2c2c;--card2:#272727;--ink1:#f3f2f1;--ink2:#d4d2d0;
---ink3:#acaaa8;--line:rgba(255,255,255,.1);--vio:#f6e8b7;--vio2:#ebd182;--well:rgba(12,12,12,.35);--lav:#404040;--lavc:#ebeae8;
+--ink3:#acaaa8;--line:rgba(255,255,255,.1);--vio:#f3e8bf;--vio2:#e1cf9c;--well:rgba(12,12,12,.35);--lav:#404040;--lavc:#ebeae8;
 --sh:0 1px 1px rgba(0,0,0,.5),0 6px 12px rgba(0,0,0,.4),0 18px 38px rgba(0,0,0,.45);
 --key:inset 0 1.5px 0 rgba(255,255,255,.16),inset 0 -3px 5px rgba(0,0,0,.45),0 1px 1px rgba(0,0,0,.65),0 3px 4px rgba(0,0,0,.55),0 6px 9px rgba(0,0,0,.45);
 --keyhi:inset 0 1.5px 0 rgba(255,255,255,.2),inset 0 -3px 5px rgba(0,0,0,.4),0 3px 4px rgba(0,0,0,.6),0 9px 16px rgba(0,0,0,.5),0 16px 26px rgba(0,0,0,.4)}}
@@ -16697,13 +16697,13 @@ min-height:100vh;padding:32px 16px;overflow:hidden}
 .card{width:min(600px,100%);background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:22px;
 box-shadow:var(--sh);padding:30px 32px 24px;animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
-.seal{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 35% 30%,#ebd183,#cea138 55%,#363635);
-box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -4px 8px rgba(24,24,24,.45),0 3px 5px rgba(41,41,40,.3),0 10px 22px rgba(49,49,48,.28);margin-bottom:14px}
+.seal{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 35% 30%,#e1d09d,#bfa46f 55%,#334359);
+box-shadow:inset 0 2px 1px rgba(255,255,255,.35),inset 0 -4px 8px rgba(24,24,24,.45),0 3px 5px rgba(36,50,70,.3),0 10px 22px rgba(46,60,82,.28);margin-bottom:14px}
 .seal svg{width:32px;height:32px}
 .eye{font:600 11.5px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--vio);margin:0}
 h1{font:700 27px/1.25 Georgia,"Times New Roman",serif;color:var(--ink1);margin:6px 0 8px;text-wrap:balance}
 p{margin:6px 0}.lead{font-size:16px;color:var(--ink2)}
-.well{background:var(--well);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:14px 0;box-shadow:inset 0 1px 3px rgba(41,41,40,.08)}
+.well{background:var(--well);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:14px 0;box-shadow:inset 0 1px 3px rgba(36,50,70,.08)}
 .nm{font:700 14px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink1);margin-top:4px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0 4px}dt{color:var(--ink3);font-size:13px}dd{margin:0;font-size:13px}
 code{font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink1);word-break:break-all}b{color:var(--ink1)}
@@ -16712,7 +16712,7 @@ h2{font:700 15.5px/1.35 Georgia,"Times New Roman",serif;color:var(--ink1);margin
 .key{appearance:none;border:1px solid var(--line);border-radius:12px;padding:9px 16px;font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
 cursor:pointer;background:linear-gradient(180deg,var(--card),var(--lav));color:var(--lavc);box-shadow:var(--key);
 transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s}
-.key.pri{color:#fff;background:linear-gradient(180deg,#d4aa44,#474745);border-color:#3d3d3c}
+.key.pri{color:#fff;background:linear-gradient(180deg,#c6ac76,#475973);border-color:#3c4c65}
 .key:hover{transform:translateY(-2px);box-shadow:var(--keyhi)}.key:active{transform:translateY(1px) scale(.98);box-shadow:var(--key)}
 .key:focus-visible{outline:3px solid var(--vio);outline-offset:3px}
 .fine{font-size:12.5px;color:var(--ink3);margin-top:12px}.say{min-height:1.4em;font-size:13px;color:var(--ink3)}
