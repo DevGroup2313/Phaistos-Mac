@@ -9,7 +9,7 @@ Every new page, section and feature must have its own Day look and its own Night
 every graphic: 3D heads and landscapes, pictures and still pictures, icons and drawings made by the app, charts, panels, menus,
 documents, ribbons and toolbars. One look must never serve for both, unless the owner has said so for that part.
 
-- Design both looks before the part ships: its colours, its pictures, and the still picture shown where 3D cannot be drawn.
+- Design both looks before the part ships: its colours, its pictures, and the live picture shown where 3D cannot be drawn.
 - Make the look follow the theme at once: when Auto turns the theme by itself, when the app is at rest and nobody touches it, and when
   a device drops a 3D canvas.
 - Check both looks before every release: every word readable in each look, no Day panel left in Night, no Night panel left in Day, and
