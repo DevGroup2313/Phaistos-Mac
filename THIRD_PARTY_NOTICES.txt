@@ -123,7 +123,8 @@ SOFTWARE.
      License 2.0 with LLVM Exceptions, https://openmp.llvm.org; its licence
      text travels with the engine as LICENSE-LLVM-OpenMP.
 
-6. three.js (draws the Golden Tripod in 3D on Home's welcome card)
+6. three.js (draws the Golden Tripod in 3D on Home's welcome card, and the
+   astrolabe at the top of Opes)
    https://github.com/mrdoob/three.js, release r128
 --------------------------------------------------------------------------
 The MIT License
@@ -150,6 +151,8 @@ THE SOFTWARE.
 
 
 Terrain Tiles (the night land behind the drawings, rendered from the ground's heights around Phaistos): Mapzen/Tilezen and others, on the AWS Registry of Open Data; SRTM, NASA (public domain). https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+
+Natural Earth (the lands on the globe of Opes's astrolabe, drawn from its land at the scale of 1:110 million): public domain. https://www.naturalearthdata.com/about/terms-of-use/
 
 7. The picture reader (inside phaistos.html)
    Phaistos looks at a picture on the device, with nothing fetched, using
