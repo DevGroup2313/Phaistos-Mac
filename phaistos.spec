@@ -31,8 +31,33 @@ APP_FILE = re.sub(r'[^A-Za-z0-9._-]', '', str(_cfg.get('file_name') or '')) or '
 APP_ID = str(_cfg.get('app_id') or 'com.yannieforest.phaistos')
 if not re.match(r'^[A-Za-z][A-Za-z0-9]*(\.[A-Za-z][A-Za-z0-9]*)+$', APP_ID):
     raise SystemExit('app.json: app_id %r is not a valid id (letters and digits, dots between)' % APP_ID)
-APP_VERSION = os.environ.get('INGENIUM_VERSION', '3.40')
-_own = [('phaistos.html', '.')]
+APP_VERSION = os.environ.get('INGENIUM_VERSION', '3.41')
+# 8.34: the page in this repository keeps the apps it carries in files beside it (carried-*.txt), so it has room to grow. The app
+# carries the page whole, as every build before 8.34 did: tools/carried.py puts each file back in its place, each checked first by its
+# length and fingerprint, into build/ingenium-whole/phaistos.html, and that page is the one packed; this folder's own page is left as it
+# is. A page that names no such file is packed as it is.
+def _whole_page():
+    with open(os.path.join(SPECPATH, 'phaistos.html'), encoding='utf-8', newline='') as _fh:
+        _pg = _fh.read()
+    if ' data-side="' not in _pg:
+        return 'phaistos.html'
+    _tool = os.path.join(SPECPATH, 'tools', 'carried.py')
+    if not os.path.isfile(_tool):
+        raise SystemExit('phaistos.html keeps files beside it, and tools/carried.py, which puts them back, is not here')
+    import importlib.util
+    _sp = importlib.util.spec_from_file_location('ingenium_carried', _tool)
+    _c = importlib.util.module_from_spec(_sp)
+    _sp.loader.exec_module(_c)
+    if not _c.names(_pg):
+        return 'phaistos.html'
+    _w = _c.whole(_pg, SPECPATH)
+    _d = os.path.join(SPECPATH, 'build', 'ingenium-whole')
+    os.makedirs(_d, exist_ok=True)
+    with open(os.path.join(_d, 'phaistos.html'), 'w', encoding='utf-8', newline='') as _fh:
+        _fh.write(_w)
+    print('phaistos.html made whole again from the %d files beside it: %d bytes' % (len(_c.names(_pg)), len(_w.encode('utf-8'))))
+    return os.path.join(_d, 'phaistos.html')
+_own = [(_whole_page(), '.')]
 # R75: the seal is the icon when it is there; a build without it still
 # finishes, with the plain icon
 for _f in ('phaistos.icns', 'phaistos.png'):
