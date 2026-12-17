@@ -140,9 +140,13 @@ SRC="$WORK/sources"
 mkdir -p "$SRC" 2>>"$LOG" || { say "Could not create $WORK"; read -r -p "Press Return to close. "; exit 1; }
 MISSING=0
 for f in phaistos.html phaistos_app.py phaistos.spec bake_engine.py make_phaistos_icon.py app.json desktop_model.json \
-         tools/build_engine_mac.sh tools/finish_mac_app.sh tools/prepare_desktop_model.py tools/check_lineup.py tools/stamp_build.py; do
+         tools/build_engine_mac.sh tools/finish_mac_app.sh tools/prepare_desktop_model.py tools/check_lineup.py tools/stamp_build.py \
+         tools/carried.py; do
   if [ -f "$f" ]; then mkdir -p "$SRC/$(dirname "$f")"; cp -f "$f" "$SRC/$f"; else say "MISSING from this folder: $f"; MISSING=1; fi
 done
+# 3.47: what the page carries in files beside it (carried-*.txt, the street of Babylon); phaistos.spec puts them back into the page it packs
+rm -f "$SRC"/carried-*.txt
+for f in carried-*.txt; do [ -f "$f" ] && cp -f "$f" "$SRC/$f"; done
 for f in LICENCE.txt THIRD_PARTY_NOTICES.txt; do [ -f "$f" ] && cp -f "$f" "$SRC/$f"; done
 mkdir -p "$SRC/licences" && cp -f licences/* "$SRC/licences/" 2>>"$LOG" || true
 # who the app is (app.json): its name and file name
