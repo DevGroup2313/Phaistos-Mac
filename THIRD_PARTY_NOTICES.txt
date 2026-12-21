@@ -154,7 +154,7 @@ Terrain Tiles (the night land behind the drawings, rendered from the ground's he
 
 Natural Earth (the lands on the globe of Opes's astrolabe, drawn from its land at the scale of 1:110 million): public domain. https://www.naturalearthdata.com/about/terms-of-use/
 
-The Quiet Screen's pictures made from the work of others: "Seagull" by Dayvable, on Sketchfab (https://sketchfab.com/3d-models/seagull-dc42ffc81c86480e9e7f7752fa134174), under the Creative Commons Attribution 4.0 International licence (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/); it was changed: its wing beat was made gentler, and the bird was rendered from fifteen views as grey pictures, which are all that is carried. "Mt Nimrod Scenic Reserve - Waterfall on Nimrod Stream (video).webm" by David Nind (2025), on Wikimedia Commons, given to the public domain under the Creative Commons CC0 1.0 dedication (https://commons.wikimedia.org/wiki/File:Mt_Nimrod_Scenic_Reserve_-_Waterfall_on_Nimrod_Stream_(video).webm); only its water, as grey frames, is carried, laid over the falls of the elven valley. The ground of La Citadelle's mountain: SRTM, NASA (public domain), the tile N19W073 from the Terrain Tiles set on Amazon Web Services (https://s3.amazonaws.com/elevation-tiles-prod/skadi/N19/N19W073.hgt.gz).
+The Quiet Screen's pictures made from the work of others: "Seagull" by Dayvable, on Sketchfab (https://sketchfab.com/3d-models/seagull-dc42ffc81c86480e9e7f7752fa134174), under the Creative Commons Attribution 4.0 International licence (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/); it was changed: its wing beat was made gentler, and the bird was rendered from fifteen views as grey pictures, which are all that is carried. "Mt Nimrod Scenic Reserve - Waterfall on Nimrod Stream (video).webm" by David Nind (2025), on Wikimedia Commons, given to the public domain under the Creative Commons CC0 1.0 dedication (https://commons.wikimedia.org/wiki/File:Mt_Nimrod_Scenic_Reserve_-_Waterfall_on_Nimrod_Stream_(video).webm); only its water, as grey frames, is carried, laid over the falls of the elven valley. The ground of La Citadelle's mountain: SRTM, NASA (public domain), the tile N19W073 from the Terrain Tiles set on Amazon Web Services (https://s3.amazonaws.com/elevation-tiles-prod/skadi/N19/N19W073.hgt.gz). The clouds of the Quiet Screen's sky: cut from "Kloofendal 48d Partly Cloudy (Pure Sky)" by Greg Zaal, its sky edited by Jarod Guest, from Poly Haven (https://polyhaven.com), given to the public domain under the Creative Commons CC0 1.0 dedication; only its clouds are carried, as one grey picture.
 
 7. The picture reader (inside phaistos.html)
    Phaistos looks at a picture on the device, with nothing fetched, using
@@ -700,5 +700,12 @@ of the street's head scans, bodies or passages.)
       read from the tile N19W073 as served by the Terrain Tiles set on
       Amazon Web Services:
       https://s3.amazonaws.com/elevation-tiles-prod/skadi/N19/N19W073.hgt.gz
+    The clouds of the Quiet Screen's sky: cut from "Kloofendal 48d Partly
+      Cloudy (Pure Sky)" by Greg Zaal, its sky edited by Jarod Guest, from
+      Poly Haven, https://polyhaven.com, given to the public domain under
+      the Creative Commons CC0 1.0 dedication (the same photographed sky as
+      Babylon's, in 18 above). Only its clouds are carried, as one grey
+      picture. CC0 asks for no credit; it is given all the same.
 
-(Number 19 was added in Phaistos 3.55, 19 December 2026.)
+(Number 19 was added in Phaistos 3.55, 19 December 2026; its clouds in
+Phaistos 3.57, 21 December 2026.)
