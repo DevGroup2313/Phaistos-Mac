@@ -111,6 +111,39 @@ jobs:
           cp engine-trainer/${{ matrix.plat }}/llama-finetune engine/${{ matrix.plat }}/llama-finetune
           chmod 755 engine/${{ matrix.plat }}/llama-finetune
 
+      # 3.61: the kinds of model each engine lists (its src/llama-arch.cpp), for the app's choice between two engines; the proven
+      # engine's cached build predates the list, so it is read from the same release's source
+      - name: The proven engine's list of model kinds
+        run: |
+          E=engine/${{ matrix.plat }}
+          if [ ! -s "$E/ARCHS.txt" ]; then
+            curl -fsSL --retry 4 "https://raw.githubusercontent.com/ggml-org/llama.cpp/b11321/src/llama-arch.cpp" \
+              | grep -oE '\{ *LLM_ARCH_[A-Z0-9_]+ *, *"[^"]+" *\}' | sed -E 's/.*"([^"]+)".*/\1/' | grep -v '^(unknown)$' | tr '\n' ' ' > "$E/ARCHS.txt"
+          fi
+          echo "Proven engine: $(cat "$E/VERSION.txt"), $(wc -w < "$E/ARCHS.txt" | tr -d ' ') model kinds"
+
+      # 3.61, her words: "I want the option of a newer engine where it tested and proven to work and work well but I still want the
+      # llama engine kept optional or in some cases as a backup or default". A newer llama.cpp (b13581, 21 December 2026: it reads
+      # LFM3 (lfm3, from b12723) and MiniCPM5 15B (minicpm5_moe, from b12847)), compiled as the proven one is; it goes into the app
+      # only if the app's own self-test answers with it (below), and a failed compile leaves the app with the proven engine alone
+      - name: The newer engine, from the build cache when it was compiled before
+        id: engine_next
+        uses: actions/cache@v5
+        with:
+          path: engine-next/${{ matrix.plat }}
+          key: engine-next-${{ matrix.plat }}-b13581-portable-v1
+
+      - name: Compile the newer engine (llama.cpp b13581; only when not cached)
+        if: steps.engine_next.outputs.cache-hit != 'true'
+        continue-on-error: true
+        env:
+          ING_ENGINE_TAG: b13581
+          ING_ENGINE_COMMIT: 50283ac
+        run: |
+          command -v cmake || brew install cmake
+          bash tools/build_engine_mac.sh engine-next/${{ matrix.plat }} portable "$RUNNER_TEMP/engine-build-next" \
+            || { rm -rf engine-next/${{ matrix.plat }}; echo "::warning::the newer engine did not compile; the app carries the proven engine only"; exit 1; }
+
       - name: The built-in models, from the build cache when they were downloaded before
         uses: actions/cache@v5
         with:
@@ -164,7 +197,9 @@ jobs:
           INGENIUM_VERSION="$V" python3 -m PyInstaller --noconfirm --clean phaistos.spec
 
       - name: Put the engine and the models inside, and seal the app
-        run: bash tools/finish_mac_app.sh "dist/${APP_FILE}.app" engine/${{ matrix.plat }} "$RUNNER_TEMP/models"
+        run: |
+          ENGINE_NEXT="$( [ -f engine-next/${{ matrix.plat }}/llama-server ] && echo engine-next/${{ matrix.plat }} )" \
+            bash tools/finish_mac_app.sh "dist/${APP_FILE}.app" engine/${{ matrix.plat }} "$RUNNER_TEMP/models"
 
       - name: Get Velox's speed-up file for the test (not carried in the app; checked by SHA-256)
         continue-on-error: true
@@ -203,6 +238,50 @@ jobs:
           if r.get("error"): print("* Error: %s" % r["error"])
           PY
           if [ "$code" != 0 ]; then cat "$RUNNER_TEMP/selftest.json"; echo "::error::the app's engine did not answer correctly"; exit 1; fi
+
+      # 3.61: the same self-test on the newer engine; it stays in the app only when it answers, and the summary sets its speed
+      # beside the proven engine's on this machine
+      - name: Self-test of the newer engine (kept in the app only when it answers, and is proved to be the one that answered)
+        env:
+          NEXT_COMMIT: 50283ac   # llama.cpp b13581, as compiled above
+        run: |
+          set +e
+          A="dist/${APP_FILE}.app"
+          if [ ! -x "$A/Contents/MacOS/engine-next/${{ matrix.plat }}/llama-server" ]; then
+            echo "### Newer engine: not in this build; the app carries the proven engine only" >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          WHICH=none; [ -f "$A/Contents/Resources/models/builtin.json" ] && WHICH=builtin
+          SPD=(); [ -f "$RUNNER_TEMP/speedup.gguf" ] && SPD=(--selftest-drafter "$RUNNER_TEMP/speedup.gguf")
+          "$A/Contents/MacOS/${APP_FILE}" --selftest-model "$WHICH" --selftest-out "$RUNNER_TEMP/selftest-next.json" --selftest-engine newer "${SPD[@]}"
+          code=$?
+          python3 - "$RUNNER_TEMP/selftest-next.json" "$RUNNER_TEMP/selftest.json" "$RUNNER_TEMP/next-verdict" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json, os, sys
+          def load(p):
+              try: return json.load(open(p))
+              except Exception: return {}
+          n, o = load(sys.argv[1]), load(sys.argv[2])
+          ne, oe = n.get("engine") or {}, o.get("engine") or {}
+          ps = lambda r: (r.get("timings") or {}).get("predicted_per_second") or 0
+          one = lambda t: " ".join(str(t or "").split())
+          # the engine that answered must be the newer one, by its own word (the commit it was compiled from)
+          commit = os.environ.get("NEXT_COMMIT", "")
+          proved = ne.get("kind") == "newer" and bool(commit) and commit in str(ne.get("build") or "")
+          good = bool(n.get("ok")) and proved
+          open(sys.argv[3], "w").write("pass" if good else "fail")
+          print("### Mac (%s) newer engine self-test %s" % (os.environ.get("INGENIUM_CHIP", ""), "passed" if good else "FAILED"))
+          print("* The engine that answered: %s (%s); its own word: `%s`" % (ne.get("version"), ne.get("kind"), one(ne.get("build"))))
+          if not proved: print("* It is not proved to be the newer engine (commit %s), so the app keeps the proven engine only." % commit)
+          print("* The proven engine, in the self-test before: %s; its own word: `%s`" % (oe.get("version"), one(oe.get("build"))))
+          print("* Reply: `%s` at %.1f tokens a second (the proven engine: %.1f on this machine; a reply of a few words, so the speeds are rough)" % (n.get("reply"), ps(n), ps(o)))
+          if n.get("error"): print("* Error: %s" % n["error"])
+          PY
+          if [ "$code" != 0 ] || [ "$(cat "$RUNNER_TEMP/next-verdict" 2>/dev/null)" != pass ]; then
+            cat "$RUNNER_TEMP/selftest-next.json" 2>/dev/null
+            echo "::warning::the newer engine did not answer correctly, or was not proved to be the engine that answered; it is taken out, and the app carries the proven engine only"
+            rm -rf "$A/Contents/MacOS/engine-next" "$A/Contents/Resources/engine-next"
+            codesign --force --sign - --timestamp=none "$A" && codesign --verify --deep --strict "$A" && echo "The app's seal is whole again."
+          fi
+          exit 0
 
       - name: Check the oldest macOS each program file in the app needs
         # R74: the release says "macOS 13.3 or newer"; this proves it file by file
