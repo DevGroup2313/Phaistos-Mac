@@ -31,7 +31,7 @@ APP_FILE = re.sub(r'[^A-Za-z0-9._-]', '', str(_cfg.get('file_name') or '')) or '
 APP_ID = str(_cfg.get('app_id') or 'com.yannieforest.phaistos')
 if not re.match(r'^[A-Za-z][A-Za-z0-9]*(\.[A-Za-z][A-Za-z0-9]*)+$', APP_ID):
     raise SystemExit('app.json: app_id %r is not a valid id (letters and digits, dots between)' % APP_ID)
-APP_VERSION = os.environ.get('INGENIUM_VERSION', '3.79')
+APP_VERSION = os.environ.get('INGENIUM_VERSION', '3.80')
 # 8.34: the page in this repository keeps the apps it carries in files beside it (carried-*.txt), so it has room to grow. The app
 # carries the page whole, as every build before 8.34 did: tools/carried.py puts each file back in its place, each checked first by its
 # length and fingerprint, into build/ingenium-whole/phaistos.html, and that page is the one packed; this folder's own page is left as it
