@@ -19,6 +19,10 @@ the way Carpe Diem's and The Forge's changes are made. A pass reads nothing of I
 - `passes/phaistos_388` (Phaistos 3.88, 27 December 2026): the first pass. It takes out a store of Ingenium's build kits that every
   Phaistos page carried and never used (`drop_ingenium_kits.py`, whose notes say why and how it was checked), sets the version and
   adds a What is new line in Phaistos's eight languages (`phaistos388.py`). `release388.py` writes it into the four repositories.
+- `passes/phaistos_389` (Phaistos 3.89, 27 December 2026): The web in the side bar (the Browser and Clavis, just under Studio); the
+  twelve instruments in antique gold with deeper fittings, calmer (24 pictures a second when untouched, still while the window is
+  behind), and the scroll's paper painted again; Settings and the Guide in heads as tall as Mentes's, raised in gold; four lines of
+  What is new in the eight languages (`phaistos389.py`, whose notes say each change). `release389.py` writes it into the four.
 
 ## make/: the build that takes in a newer Ingenium (optional)
 
