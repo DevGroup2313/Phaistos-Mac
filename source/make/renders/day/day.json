@@ -1,0 +1,62 @@
+{
+ "hearth": {
+  "ppd": 22,
+  "w": 2728,
+  "h": 1122,
+  "top": 13.0,
+  "left": 287.0,
+  "anchor": 361.77,
+  "anchor_x": 1645.0,
+  "crest_y": 127.0,
+  "horizon_y": 286.0,
+  "lamps": []
+ },
+ "summit": {
+  "ppd": 22,
+  "w": 2728,
+  "h": 1496,
+  "top": 30.0,
+  "left": 227.0,
+  "anchor": 271.7,
+  "anchor_x": 983.5,
+  "crest_y": 267.0,
+  "horizon_y": 660.0,
+  "lamps": []
+ },
+ "sea": {
+  "ppd": 22,
+  "w": 2728,
+  "h": 1034,
+  "top": 9.0,
+  "left": 170.0,
+  "anchor": 256.95,
+  "anchor_x": 1913.0,
+  "crest_y": 134.5,
+  "horizon_y": 198.0,
+  "lamps": []
+ },
+ "ridge": {
+  "ppd": 22,
+  "w": 2728,
+  "h": 1034,
+  "top": 9.0,
+  "left": 98.0,
+  "anchor": 156.14,
+  "anchor_x": 1279.0,
+  "crest_y": 115.0,
+  "horizon_y": 198.0,
+  "lamps": []
+ },
+ "ridge2": {
+  "ppd": 22,
+  "w": 2728,
+  "h": 1034,
+  "top": 9.0,
+  "left": 26.0,
+  "anchor": 112.45,
+  "anchor_x": 1902.0,
+  "crest_y": 147.5,
+  "horizon_y": 198.0,
+  "lamps": []
+ }
+}

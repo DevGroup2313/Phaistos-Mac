@@ -1,0 +1,29 @@
+{
+ "made": "pool_stills.js",
+ "size": [
+  1024,
+  320
+ ],
+ "stills": {
+  "hearth_sky_day": 42480,
+  "hearth_sky_night": 34242,
+  "hearth_blush_day": 39036,
+  "hearth_blush_night": 33104,
+  "summit_sky_day": 7264,
+  "summit_sky_night": 10340,
+  "summit_blush_day": 3706,
+  "summit_blush_night": 10324,
+  "ridge2_sky_day": 7532,
+  "ridge2_sky_night": 9380,
+  "ridge2_blush_day": 3702,
+  "ridge2_blush_night": 9456,
+  "sea_sky_day": 7570,
+  "sea_sky_night": 9272,
+  "sea_blush_day": 3648,
+  "sea_blush_night": 9364,
+  "ridge_sky_day": 7638,
+  "ridge_sky_night": 10112,
+  "ridge_blush_day": 4012,
+  "ridge_blush_night": 10688
+ }
+}

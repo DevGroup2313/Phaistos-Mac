@@ -1,0 +1,100 @@
+/* ============ PHAISTOS · ITS DOOR: its own sign-in, welcome and Who is using (28 November 2026, made again) ============
+   Her words: "I want for Phaistos to have a sign-in/sign-out system that Ingenium has but redesigned and repurposed for Phaistos. Please
+   give me full and exact parity with Ingenium"; "it needs its own unique sign-in page that is not the same Orbit as Ingenium"; then, of the
+   first courtyard: "I don't like the look of this introduction door at all, it looks bad and out of sorts, Its all cluttered and plain."
+   So everything that was not needed is gone (the frieze, the date, the heavy lettering, the tablets, the big card) and what stays is
+   set as one calm column in the light: Phaistos's own logo, raised and pressable, its wordmark, a greeting in a fine serif and one line
+   of what to do; then each person as a raised round portrait with their name, as a computer's own sign-in shows them; the small keys
+   (the lock, the theme, Open straight to the app) quiet at the foot. The machinery under it is Ingenium's own, untouched: the sign-in
+   and its recovery words, locking, signing out, the profiles, the guest, the record of sign-ins and the second person. */
+/* (redrawn the same day in Phaistos's materials: "gold to match the logo colour with some light pastel yellow colour accents and white
+   acrylic design weaved into it": a warm white lit with pastel yellow, each person a white acrylic medallion in a polished gold bezel) */
+#sioStage{background:#fdfdfc !important;color:#2a251c;
+  --sio-ink:#2a251c;--sio-ink2:#5f574a;--sio-ink3:#8f8575;--sio-acc:#8a6214;--sio-plate:#ffffff;--sio-line:rgba(160,122,36,.18);--sio-rec:rgba(255,243,196,.45)}
+#sioStage.night{background:radial-gradient(900px 520px at 50% 18%,rgba(216,174,72,.16),rgba(216,174,72,0) 70%),radial-gradient(1200px 700px at 50% 120%,rgba(216,174,72,.08),rgba(216,174,72,0) 62%),linear-gradient(180deg,#0a0a0a 0%,#000000 100%) !important;color:#f6efd9;
+  --sio-ink:#f6efd9;--sio-ink2:#d8cfb6;--sio-ink3:#a89e86;--sio-acc:#f2d27a;--sio-plate:#24211a;--sio-line:rgba(242,210,122,.2);--sio-rec:rgba(242,210,122,.07)}
+#sioStage .sio-stars,#sioStage .sio-ring,#sioStage .sio-centre,#sioStage .sio-date,#sioStage .sio-hello,#sioStage .sio-sub,#sioStage .phx-day{display:none !important}
+/* the column's head: the logo, the wordmark, the greeting, what to do */
+#sioStage .sio-head{top:max(7vh,calc(env(safe-area-inset-top,0px) + 28px)) !important}
+#sioStage .phx-mark{display:grid;justify-items:center;gap:14px;margin:0 auto}
+#sioStage .phx-mark .phl{width:128px;height:128px;cursor:pointer;pointer-events:auto}
+#sioStage .phx-mark .phx-word{display:block;font:600 46px/1 "Home Cormorant","Cormorant Garamond",Cormorant,"Iowan Old Style",Georgia,serif;letter-spacing:.01em;color:var(--sio-ink)}
+#sioStage .phx-hello{margin:22px 0 0;font:500 36px/1.12 "Home Cormorant","Cormorant Garamond",Cormorant,"Iowan Old Style",Georgia,serif;letter-spacing:.005em;color:var(--sio-ink2);text-wrap:balance}
+#sioStage .phx-sub{margin:10px auto 0;max-width:46ch;font:400 15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;color:var(--sio-ink3);text-wrap:pretty}
+#sioStage.plate .phx-hello,#sioStage.plate .phx-sub{display:none}
+/* the people: raised round portraits in a row, under the words */
+#sioStage .sio-box{width:max-content !important;height:auto !important;min-width:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:44px;
+  top:max(60%,calc(var(--phx-hb,420px) + 132px)) !important;transform:translate(-50%,-50%) !important;max-width:calc(100vw - 32px) !important}
+#sioStage.plate .sio-box{top:max(30%,calc(var(--phx-hb,300px) + 110px)) !important}
+#sioStage .sio-box .sio-orb{position:relative !important;left:auto !important;top:auto !important;transform:none !important}
+/* Ingenium's welcome orbit (8.15) is Ingenium's: in Phaistos its frames step aside, and the portraits stand in their row */
+#sioStage .sio-orbit,#sioStage .sio-world,#sioStage .sio-spin,#sioStage .sio-arm,#sioStage .sio-unarm,#sioStage .sio-counter,#sioStage .sio-stand{display:contents !important}
+#sioStage .sio-stand .sio-orb{transform:none !important;pointer-events:auto}
+.sio-orb{width:150px !important;padding:0 !important;gap:10px !important;background:none !important;border:0 !important;box-shadow:none !important;color:inherit !important;
+  transition:transform .26s cubic-bezier(.34,1.35,.64,1),opacity .4s ease !important}
+.sio-orb:hover{transform:translateY(-5px) !important}
+.sio-orb:active{transform:translateY(3px) !important;transition-duration:.08s !important}
+.sio-orb.dim{opacity:.9}
+.sio-orb:focus-visible{outline:2.5px solid #b8892a !important;outline-offset:8px !important;border-radius:28px !important}
+.sio-ball{width:112px !important;height:112px !important;filter:none !important;border-radius:50%;
+  background:radial-gradient(circle at 36% 26%,#ffffff 0%,#fffdf6 46%,#fbf3cf 100%);
+  box-shadow:inset 0 2px 3px #ffffff,inset 0 -7px 12px rgba(160,122,36,.14),0 0 0 3px #f2d27a,0 0 0 4.5px #b8892a,0 0 0 5.5px rgba(255,246,214,.9),
+    0 5px 0 #a87a1e,0 14px 22px -4px rgba(110,80,16,.32),0 30px 44px -14px rgba(110,80,16,.3);
+  transition:box-shadow .26s ease}
+.sio-orb:hover .sio-ball{transform:none !important;box-shadow:inset 0 2px 3px #ffffff,inset 0 -7px 12px rgba(160,122,36,.14),0 0 0 3px #f2d27a,0 0 0 4.5px #b8892a,0 0 0 5.5px rgba(255,246,214,.9),
+    0 7px 0 #a87a1e,0 20px 28px -4px rgba(110,80,16,.34),0 40px 54px -14px rgba(110,80,16,.3)}
+.sio-orb:active .sio-ball{box-shadow:inset 0 2px 3px #ffffff,inset 0 -7px 12px rgba(160,122,36,.14),0 0 0 3px #f2d27a,0 0 0 4.5px #b8892a,0 0 0 5.5px rgba(255,246,214,.9),
+    0 1px 0 #a87a1e,0 4px 8px rgba(110,80,16,.3)}
+.sio-ball svg,.sio-ball .sio-css{display:none !important}
+.sio-ball b{font:500 50px/1 "Home Cormorant","Cormorant Garamond",Cormorant,Georgia,serif !important;color:#8a6214 !important;text-shadow:0 1px 0 #ffffff !important}
+.sio-orb .sio-nm{font:600 16.5px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif !important;color:var(--sio-ink,#2e2e29) !important;max-width:150px;margin-top:6px}
+.sio-orb .sio-st{font:500 12px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif !important;color:var(--sio-ink3,#8a8574) !important}
+.sio-orb .sio-st i{display:none}
+.sio-orb[data-p="__sio_new"] .sio-ball{background:radial-gradient(circle at 36% 26%,#ffffff 0%,#fffdf8 70%,#fbf3cf 100%);
+  box-shadow:inset 0 2px 3px #fff,0 0 0 1.5px rgba(216,174,72,.7),0 4px 0 #e2c470,0 12px 18px -4px rgba(110,80,16,.22)}
+.sio-orb[data-p="__sio_new"] .sio-ball b{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif !important;font-weight:300 !important;font-size:44px !important;color:#b8892a !important}
+#sioStage.night .sio-ball,body.sio-on #profDoor.sio.r344-night .sio-ball{background:radial-gradient(circle at 36% 26%,#2a2a2a 0%,#161616 60%,#0c0c0c 100%);
+  box-shadow:inset 0 2px 3px rgba(255,236,180,.16),0 0 0 3px #d8ae48,0 0 0 4.5px #8a6214,0 5px 0 #5c400a,0 16px 28px rgba(0,0,0,.5)}
+#sioStage.night .sio-ball b,body.sio-on #profDoor.sio.r344-night .sio-ball b{color:#f2d27a !important;text-shadow:none !important}
+#sioStage.night .sio-orb .sio-nm,body.sio-on #profDoor.sio.r344-night .sio-orb .sio-nm{color:#f6efd9 !important}
+/* Who is using Phaistos: its own buttons stand where the portraits stand */
+body.sio-on #profDoor.sio .r331-coin.sio-orb{transform:translate(-50%,-50%) !important}
+body.sio-on #profDoor.sio .r331-coin.sio-orb:hover{transform:translate(-50%,calc(-50% - 5px)) !important}
+body.sio-on #profDoor.sio .r331-coin.sio-orb:active{transform:translate(-50%,calc(-50% + 3px)) !important}
+/* the sign-in's card, under the portraits: white, light, with a fine gold edge */
+html body.sio-on #ingLockDoor.sio .ild-card{background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.8)) !important;border-radius:26px !important;width:min(420px,100%) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);
+  box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(160,122,36,.16),inset 0 0 0 9px rgba(255,255,255,0),0 16px 34px -16px rgba(110,80,16,.34),0 40px 70px -30px rgba(110,80,16,.25) !important}
+html body.sio-on #ingLockDoor.sio .ild-card::after{content:"";position:absolute;inset:9px;border-radius:19px;box-shadow:inset 0 0 0 1px rgba(216,174,72,.32);pointer-events:none}
+body.sio-on #ingLockDoor.sio.ild-night .ild-card{--sio-plate:#26261f;box-shadow:0 0 0 1px rgba(233,207,122,.18),0 3px 0 #0f0f0c,0 16px 30px rgba(0,0,0,.45) !important}
+body.sio-on #ingLockDoor.sio .ild-card>h1{font:500 30px/1.15 "Home Cormorant","Cormorant Garamond",Georgia,serif !important;letter-spacing:0 !important}
+/* the welcome's own card becomes a quiet line at the foot: the lock, Open straight to the app, the theme; the credit beneath */
+body.sio-on #introDoor.sio{padding:0 16px max(18px,env(safe-area-inset-bottom,0px)) !important}
+html body.sio-on #introDoor.sio .intro-card{background:none !important;box-shadow:none !important;border:0 !important;width:min(640px,100%) !important;padding:10px 12px 4px !important;
+  display:grid !important;grid-template-columns:auto 1fr auto;align-items:center;column-gap:14px;row-gap:10px;overflow:visible !important}
+html body.sio-on #introDoor.sio .intro-card::before,html body.sio-on #introDoor.sio .intro-card::after{display:none !important}
+body.sio-on #introDoor.sio .intro-word,body.sio-on #introDoor.sio .intro-subword,body.sio-on #introDoor.sio .intro-tourline,body.sio-on #introDoor.sio #introEnter{display:none !important}
+body.sio-on #introDoor.sio .intro-corner{position:static !important;grid-row:1}
+body.sio-on #introDoor.sio .intro-corner-l{grid-column:1}
+body.sio-on #introDoor.sio .intro-corner:not(.intro-corner-l){grid-column:3}
+body.sio-on #introDoor.sio .intro-straight{grid-column:2;grid-row:1;margin:0 auto !important;font-size:13px;color:var(--ink-3,#76766b)}
+body.sio-on #introDoor.sio .intro-credit{grid-column:1 / -1;grid-row:2;margin:0 !important;padding:0 !important;font-size:11px;color:#a29d88;text-align:center}
+body.sio-on #introDoor.sio .intro-credit::before{display:none !important}
+body[data-theme="night"].sio-on #introDoor.sio .intro-credit{color:#8a8672}
+@media (max-width:760px){
+  .sio-orb{width:118px !important}
+  .sio-ball{width:88px !important;height:88px !important}
+  .sio-ball b{font-size:40px !important}
+  #sioStage .sio-box{gap:22px}
+  #sioStage .phx-mark .phl{width:96px;height:96px}
+  #sioStage .phx-hello{font-size:30px}
+  body.sio-on #introDoor.sio .intro-card{grid-template-columns:auto auto;justify-content:space-between}
+  body.sio-on #introDoor.sio .intro-straight{grid-column:1 / -1;grid-row:2}
+  body.sio-on #introDoor.sio .intro-credit{grid-row:3}
+}
+@media (prefers-reduced-motion:reduce){.sio-orb,.sio-ball{transition:none !important}}
+
+#sioStage.night{--sio-plate:#121212}
+
+/* the logo at the door: modest (her words: "why do you insist on making it so big") */
+#sioStage .phx-mark .phx-gold{margin-bottom:2px}

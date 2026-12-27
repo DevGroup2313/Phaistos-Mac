@@ -1,0 +1,59 @@
+# How Phaistos is built (since 27 December 2026)
+
+PHAISTOS  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. See LICENCE.txt.
+
+The owner's rule of 27 December 2026: "I want my apps to not have any dependencies on any other apps, not even the ones that I make.
+Everything should always be optional and the apps be self sustained." So Phaistos is built from its own repositories alone. This
+folder holds everything that makes it. Until that day its build tools lived in Ingenium's repository (`source/build/phaistos` in
+Ingenium-Mac-Mini), and they moved here whole.
+
+## The page is Phaistos's source
+
+`phaistos.html` at the top of this repository, with the files beside it (`carried-*.txt`), is Phaistos as released (3.87). The
+other Phaistos repositories (Phaistos-Windows, Phaistos-Fire-Tab and Phaistos-IOS) carry the same page, and their own tools make
+each device's copy of it.
+
+A change to Phaistos is a pass on this page: a short script in `passes/` that reads the page as it is and writes the next one,
+the way Carpe Diem's and The Forge's changes are made. A pass reads nothing of Ingenium or of any other app. `passes/next/` holds
+passes prepared for the next release:
+
+- `drop_ingenium_kits.py` takes out a store of Ingenium's build kits that every Phaistos page carries and never uses (its notes
+  say why, and how it was checked).
+
+## make/: the build that takes in a newer Ingenium (optional)
+
+Phaistos was first made from Ingenium's Gift edition, its baby, as the owner said. `make/` holds the tools that made it, from 3.0
+to 3.85, with everything of Phaistos's own they hold: its looks, its icons, its renders, scenes and cities, its What's new and its
+purple guard. Running them again is the one step that reads Ingenium, and it is never required: it takes in a newer Ingenium.
+
+    python3 make/make_phaistos.py --ingenium <Ingenium-Mac-Mini/source/build> <ingenium_gift.html> <phaistos.html>
+
+It reads Ingenium's Gift edition, and from Ingenium's build folder its languages and editions, three of its modules, its Quiet
+Screen's places, palettes and La Citadelle's pictures, its Cambridge recording, the Phi of Opes and the Clavis it carries. Without
+`--ingenium` it stops at once and says so.
+
+Two things to know before running it:
+
+1. Phaistos 3.86 and 3.87 were made by changes to these tools that were never pushed to any repository, from an Ingenium Gift
+   edition (8.92) that was never published. So `make/` is the 3.85 build. Tried on 27 December 2026 with Ingenium 8.91's Gift
+   edition, it stops at its own guard that keeps Ingenium's name out of the street of Babylon: the copy of the street here
+   (`make/scenes/babylon.html.gz`, updated with Ingenium 8.91's sources for Phaistos 3.86) carries a comment that names Ingenium.
+   The same tools did the same where they were. So taking in a newer Ingenium starts by bringing these tools up to the work of 3.86
+   and 3.87 (the Quiet Screen 5.0 with its quiet scenes, and the heads before their cities with their instruments), carried over
+   from the current page.
+2. Three other tools here read Ingenium's repositories for the same kind of optional step: `refresh_apps.py` (Phaistos's computer
+   apps made again from Ingenium's newer launcher), `make_ios.py` (the iPhone and iPad project made again from Ingenium's) and
+   `phaistos_papers.py` (Phaistos's notices made again from Ingenium's). Each Phaistos repository keeps what they last gave it.
+
+`make/carried.py` is Phaistos's own copy of the code that keeps a page's large blocks in files beside it. It is newer than
+`tools/carried.py` in each repository (it can also keep the Clavis Phaistos carries beside the page), and `make_phaistos.py` loads
+it from here.
+
+## rig/: Phaistos's own checks
+
+Each runs on GitHub's Macs, on this repository's own page, by its workflow in `.github/workflows`, when its folder or its workflow
+changes, or when it is started by hand. Until 27 December 2026 they ran in Ingenium's repository.
+
+- `mac_phaistos/` (`mac-home-probe.yml`): is the golden tripod drawn on Phaistos's Home in a Mac's web view?
+- `mac_right/` (`mac-right-probe.yml`): what the Mac's web view does with a right press on a sticky note.
+- `mac_speed/` (`mac-speed-probe.yml`): how long a page change takes on an Intel Mac and on one with Apple silicon.

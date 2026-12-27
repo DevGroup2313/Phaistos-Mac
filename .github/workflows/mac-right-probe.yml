@@ -1,0 +1,72 @@
+# Phaistos's own copy of the right-press probe since 27 December 2026 (the owner's rule that each app stands on its own: a check of one
+# app lives in that app's own repository). It ran in Ingenium's repository until then, on Ingenium's page and on Phaistos's; here it runs
+# on Phaistos's own page alone.
+# The right press on a sticky note, on a Mac (Ingenium 8.40, 8 December 2026): what the Mac's own web view does with it.
+# Her words (8 December 2026): the right press panel's "copy the entire field" "still does not" work on the sticky notes, and "the copy
+# function does not even show up when I select the section that I want to copy". In Chromium both work; this opens the app's page in
+# pywebview 6.2.1 (as the Mac apps open theirs) on GitHub's Mac, chooses words in a sticky note with the computer's own pointer, presses
+# the right button, presses Copy and then Copy the whole field, and reads the Mac's own clipboard (source/rig/mac_right/right_probe.py).
+# Its second form (8 December 2026) adds a note of three lines, a triple and a double click, a drag across lines, the Control-click and
+# a press on the note's blank part, and runs Phaistos's released page too.
+# It keeps what it found, in words only (source/rig/mac_right/out/). Nothing is photographed or published.
+name: The right press on a Mac (the copy probe)
+
+on:
+  push:
+    paths:
+      - 'source/rig/mac_right/**'
+      - '!source/rig/mac_right/out/**'
+      - '.github/workflows/mac-right-probe.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mac-right-probe-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    name: Choose words in a note, press the right button, copy
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: pywebview, as the apps are built with it
+        run: |
+          python -m pip install --disable-pip-version-check pywebview==6.2.1 pyobjc-framework-Quartz
+          sw_vers
+
+      - name: Phaistos's page, as it is, with the app's own watch on the right button
+        timeout-minutes: 12
+        run: PAGE_TAG=phaistos_ python source/rig/mac_right/right_probe.py "$GITHUB_WORKSPACE/phaistos.html" "$RUNNER_TEMP/rp" || true
+
+      - name: What the page heard
+        if: always()
+        run: |
+          for f in "$RUNNER_TEMP"/rp/right_*.txt; do echo "===== $f"; cat "$f"; done
+          { echo '```'; for f in "$RUNNER_TEMP"/rp/right_*.txt; do echo "===== $(basename "$f")"; head -80 "$f"; done; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the words in this branch
+        if: always()
+        run: |
+          OUT="$GITHUB_WORKSPACE/source/rig/mac_right/out"
+          mkdir -p "$OUT"
+          cp "$RUNNER_TEMP"/rp/right_*.txt "$OUT/" 2>/dev/null || true
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source/rig/mac_right/out
+          if git diff --cached --quiet; then echo "nothing new to keep"; exit 0; fi
+          git commit -q -m "What the copy probe heard on a Mac [skip ci]"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep $((i * 10))
+          done
+          echo "::error::the words could not be kept in the branch"; exit 1

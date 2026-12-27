@@ -1,0 +1,69 @@
+# Phaistos's own copy of the speed probe since 27 December 2026 (the owner's rule that each app stands on its own: a check of one app
+# lives in that app's own repository). It ran in Ingenium's repository until then and measured both apps; here it measures Phaistos's own
+# page, served from this repository's folder with the files beside it, as the Mac app serves it.
+# The speed probe (Ingenium 8.90, 25 December 2026): how long a page change takes in Ingenium and in Phaistos on a Mac, and where the time
+# goes. The owner's words (25 December 2026): "the visuals and transitions are a bit slow inside of the app even on the 64GD RAM, the apps
+# are still lagging and take a while to go to a new page or paint a page, it feels really slow and glitchy, please fix that in Ingenium and
+# Phaistos". Run on an Intel Mac and on one with Apple silicon, since the owner has both. Words and numbers only (kept as the run's
+# "speed" files): nothing is photographed, nothing is published and no app is made.
+name: How fast the pages change on a Mac (the speed probe)
+
+on:
+  push:
+    paths:
+      - 'source/rig/mac_speed/**'
+      - '.github/workflows/mac-speed-probe.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: Turn the pages on a Mac (${{ matrix.chip }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - chip: Intel
+            runner: macos-15-intel
+          - chip: Apple silicon
+            runner: macos-15
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: The window component and the libraries the Mac app is built with
+        run: |
+          python -m pip install --disable-pip-version-check pywebview==6.2.1 certifi dulwich==0.22.8 cryptography==48.0.1
+          sw_vers
+          sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize || true
+          system_profiler SPDisplaysDataType 2>/dev/null | grep -E "Chipset|Resolution|Metal" || true
+          sudo -n true && echo "sudo can be used" || true
+
+      - name: Phaistos's page as it is
+        if: always()
+        timeout-minutes: 20
+        run: SPEED_LABEL=phaistos SPEED_PORT=17974 SPEED_PLAN=short SPEED_MB=8 SPEED_LIMIT=1080 python source/rig/mac_speed/speed.py "$RUNNER_TEMP/speed" "$GITHUB_WORKSPACE" phaistos.html || true
+
+      - name: What the Mac measured
+        if: always()
+        run: |
+          for f in "$RUNNER_TEMP"/speed/speed_*.txt; do echo "===== $(basename "$f")"; cat "$f"; done
+          { echo '```'; for f in "$RUNNER_TEMP"/speed/speed_*.txt; do echo "===== $(basename "$f")"; grep -v '^\[[ 0-9.]*\]       ' "$f"; done; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p "$RUNNER_TEMP/keep"
+          cp "$RUNNER_TEMP"/speed/*.txt "$RUNNER_TEMP"/speed/*.json "$RUNNER_TEMP/keep/" 2>/dev/null || true
+          ls -l "$RUNNER_TEMP/keep"
+
+      - name: Keep the numbers
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: speed-${{ matrix.runner }}
+          path: ${{ runner.temp }}/keep
+          if-no-files-found: warn

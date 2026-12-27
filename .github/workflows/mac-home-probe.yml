@@ -1,0 +1,74 @@
+# The tripod probe (Phaistos 3.30): is the golden tripod drawn on Phaistos's Home in a Mac web view?
+# Phaistos's own since 27 December 2026 (the owner's rule that each app stands on its own: a check of one app lives in that app's own
+# repository). Until then it ran in Ingenium's repository, on the copy of Phaistos that Ingenium carries; here it runs on Phaistos's own
+# released page, made whole with its own tools/carried.py.
+# Her words (7 December 2026): "the golden tripod with the live 3D fire from the home page's 3D header is entirely missing inside of
+# Phaistos". In Chromium it is drawn in all four looks. This opens Phaistos's released page (phaistos.html and the files beside it,
+# made whole) in pywebview 6.2.1 on GitHub's Mac, as the Mac app opens it, and keeps what Home's head holds, in words only
+# (source/rig/mac_phaistos/out/). Nothing is photographed or published.
+name: The golden tripod on a Mac (the tripod probe)
+
+on:
+  push:
+    paths:
+      - 'source/rig/mac_phaistos/**'
+      - '!source/rig/mac_phaistos/out/**'
+      - '.github/workflows/mac-home-probe.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mac-phaistos-probe-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    name: Open Phaistos's Home and look at its head
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: pywebview, as the apps are built with it
+        run: |
+          python -m pip install --disable-pip-version-check pywebview==6.2.1
+          sw_vers
+
+      - name: Phaistos's own page, made whole
+        run: |
+          python tools/carried.py whole phaistos.html "$RUNNER_TEMP/phaistos.html"
+          ls -l "$RUNNER_TEMP/phaistos.html"
+
+      - name: Home's head, in four looks, at rest, and on a second opening
+        timeout-minutes: 18
+        run: python source/rig/mac_phaistos/probe.py "$RUNNER_TEMP/tp" "$RUNNER_TEMP/phaistos.html" || true
+
+      - name: What Home's head holds
+        if: always()
+        run: |
+          cat "$RUNNER_TEMP"/tp/report.txt || true
+          { echo '```'; head -120 "$RUNNER_TEMP"/tp/report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Keep the words in this branch
+        if: always()
+        run: |
+          OUT="$GITHUB_WORKSPACE/source/rig/mac_phaistos/out"
+          mkdir -p "$OUT"
+          cp "$RUNNER_TEMP"/tp/report.txt "$OUT/" 2>/dev/null || true
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source/rig/mac_phaistos/out
+          if git diff --cached --quiet; then echo "nothing new to keep"; exit 0; fi
+          git commit -q -m "What the tripod probe saw on a Mac [skip ci]"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep $((i * 10))
+          done
+          echo "::error::the words could not be kept in the branch"; exit 1

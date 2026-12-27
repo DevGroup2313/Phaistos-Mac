@@ -1,0 +1,192 @@
+[  37.4] the early script is in place
+[  41.2] macOS 15.8.2
+[  56.6] the web view's 3D drawing: {"webgl2":"webgl2: WebGL 2.0 | WebGL GLSL ES 3.00 | WebKit | WebKit WebGL | Apple GPU | max texture 16384 | float colour true | half float colour true","webgl":"webgl: WebGL 1.0 | WebGL GLSL ES 1.0 (1.0) | WebKit | WebKit WebGL | Apple GPU | max texture 16384 | float colour false | half float colour true","dpr":1,"ua":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)"}
+[  57.2]    terms: ticked, agreed
+[  59.7]    protection prompt: none
+[  59.7]    door: the owner orb
+[  67.4] the page served with motion on (normal): 233 of its words for reduced motion turned aside
+[  67.4] A. Home on the first opening (by day, the sky palette)
+[  67.4]    THREE          "128"
+[  67.4]    PhxTripod      true
+[  67.4]    PhxPool        true
+[  67.4]    theme          "day"
+[  67.4]    motion         "calm"
+[  67.4]    reduced        false
+[  67.4]    macReduce      true
+[  67.4]    hasFocus       true
+[  67.4]    hidden         false
+[  67.4]    rest           false
+[  67.4]    still          false
+[  67.4]    home           "222,57 718x692 active"
+[  67.4]    artBox         "650,121 266x285"
+[  67.4]    inArt          ["span.phx-gold.phx-gold-logo.phx-calm 655,126 256x274"]
+[  67.4]    tripod         "655,126 256x274"
+[  67.4]    canvas         "655,126 256x274 | buffer 256x274 | style -"
+[  67.4]    overItsMiddle  "div#secAsk (z 2147482000)"
+[  67.4]    hiddenBy       []
+[  67.4]    context        {"lost": false, "webgl2": true, "ratio": 1, "drawing": "256x274", "attrs": "{\"alpha\":true,\"antialias\":true,\"depth\":true,\"failIfMajorPerformanceCaveat\":false,\"powerPreference\":\"low-power\",\"premultipliedAlpha\":true,\"preserveDrawingBuffer\":true,\"stencil\":true}"}
+[  67.4]    frameNow       "15.1% of its picture holds something, 7.5% warm (gold or fire); 118 draw calls, 81346 triangles; error 0"
+[  67.4]    contexts       ["webgl2 in phx-gold phx-gold-logo phx-calm phx-t3d", "webgl in phx-pool phx-pool-slot", "webgl2 LOST in -", "webgl LOST in -"]
+[  67.4]    errors         []
+[  67.4]    window         {"key": true, "main": true, "appActive": true, "firstResponderIsPage": true}
+[  73.0]    frames the fire's loop drew in 5 s while she moves the pointer: 85
+[  73.0]    what Home costs the Mac (Phaistos):
+[  98.9]    Home, the pointer moving over it, 25 s         {"GPU (drawing)": "6% (57 MB)", "Networking (storage)": "0% (21 MB)", "WebContent (the page)": "37% (765 MB)", "WindowServer": "20% (47 MB)", "python (the app's side)": "2% (180 MB)"}
+[ 126.6]    Home at rest, nothing touched, 25 s            {"GPU (drawing)": "0% (43 MB)", "Networking (storage)": "0% (20 MB)", "WebContent (the page)": "4% (684 MB)", "WindowServer": "10% (47 MB)", "python (the app's side)": "0% (180 MB)"}
+[ 129.5]    the tripod made afresh on a canvas of its own: made; 23.5% of its picture holds something; 122 draw calls
+[ 133.4] B. by night
+[ 133.4]    THREE          "128"
+[ 133.4]    PhxTripod      true
+[ 133.4]    PhxPool        true
+[ 133.4]    theme          "night"
+[ 133.4]    motion         "calm"
+[ 133.4]    reduced        false
+[ 133.4]    macReduce      true
+[ 133.4]    hasFocus       true
+[ 133.4]    hidden         false
+[ 133.4]    rest           false
+[ 133.4]    still          false
+[ 133.4]    home           "222,56 718x692 active"
+[ 133.4]    artBox         "650,120 266x285"
+[ 133.4]    inArt          ["span.phx-gold.phx-gold-logo.phx-calm 655,125 256x274"]
+[ 133.4]    tripod         "655,125 256x274"
+[ 133.4]    canvas         "655,125 256x274 | buffer 256x274 | style -"
+[ 133.4]    overItsMiddle  "div#secAsk (z 2147482000)"
+[ 133.4]    hiddenBy       []
+[ 133.4]    context        {"lost": false, "webgl2": true, "ratio": 1, "drawing": "256x274", "attrs": "{\"alpha\":true,\"antialias\":true,\"depth\":true,\"failIfMajorPerformanceCaveat\":false,\"powerPreference\":\"low-power\",\"premultipliedAlpha\":true,\"preserveDrawingBuffer\":true,\"stencil\":true}"}
+[ 133.4]    frameNow       "15.2% of its picture holds something, 5.2% warm (gold or fire); 118 draw calls, 81346 triangles; error 0"
+[ 133.4]    contexts       ["webgl2 in phx-gold phx-gold-logo phx-calm phx-t3d", "webgl in phx-pool phx-pool-slot", "webgl2 LOST in -", "webgl LOST in -", "webgl2 LOST in -"]
+[ 133.4]    errors         []
+[ 133.4]    window         {"key": true, "main": true, "appActive": true, "firstResponderIsPage": true}
+[ 138.9]    frames the fire's loop drew in 5 s while she moves the pointer: 84
+[ 142.0] C. by night, the blush palette
+[ 142.0]    THREE          "128"
+[ 142.0]    PhxTripod      true
+[ 142.0]    PhxPool        true
+[ 142.0]    theme          "night"
+[ 142.0]    motion         "calm"
+[ 142.0]    reduced        false
+[ 142.0]    macReduce      true
+[ 142.0]    hasFocus       true
+[ 142.0]    hidden         false
+[ 142.0]    rest           false
+[ 142.0]    still          false
+[ 142.0]    home           "222,56 718x692 active"
+[ 142.0]    artBox         "650,120 266x285"
+[ 142.0]    inArt          ["span.phx-gold.phx-gold-logo.phx-calm 655,125 256x274"]
+[ 142.0]    tripod         "655,125 256x274"
+[ 142.0]    canvas         "655,125 256x274 | buffer 256x274 | style -"
+[ 142.0]    overItsMiddle  "div#secAsk (z 2147482000)"
+[ 142.0]    hiddenBy       []
+[ 142.0]    context        {"lost": false, "webgl2": true, "ratio": 1, "drawing": "256x274", "attrs": "{\"alpha\":true,\"antialias\":true,\"depth\":true,\"failIfMajorPerformanceCaveat\":false,\"powerPreference\":\"low-power\",\"premultipliedAlpha\":true,\"preserveDrawingBuffer\":true,\"stencil\":true}"}
+[ 142.0]    frameNow       "15.2% of its picture holds something, 5.1% warm (gold or fire); 118 draw calls, 81346 triangles; error 0"
+[ 142.0]    contexts       ["webgl2 in phx-gold phx-gold-logo phx-calm phx-t3d", "webgl in phx-pool phx-pool-slot", "webgl2 LOST in -", "webgl LOST in -", "webgl2 LOST in -"]
+[ 142.0]    errors         []
+[ 142.0]    window         {"key": true, "main": true, "appActive": true, "firstResponderIsPage": true}
+[ 147.0]    frames the fire's loop drew in 5 s while she moves the pointer: 77
+[ 150.7] D. by day, the blush palette
+[ 150.7]    THREE          "128"
+[ 150.7]    PhxTripod      true
+[ 150.7]    PhxPool        true
+[ 150.7]    theme          "day"
+[ 150.7]    motion         "calm"
+[ 150.7]    reduced        false
+[ 150.7]    macReduce      true
+[ 150.7]    hasFocus       true
+[ 150.7]    hidden         false
+[ 150.7]    rest           false
+[ 150.7]    still          false
+[ 150.7]    home           "222,57 718x692 active"
+[ 150.7]    artBox         "650,121 266x285"
+[ 150.7]    inArt          ["span.phx-gold.phx-gold-logo.phx-calm 655,126 256x274"]
+[ 150.7]    tripod         "655,126 256x274"
+[ 150.7]    canvas         "655,126 256x274 | buffer 256x274 | style -"
+[ 150.7]    overItsMiddle  "div#secAsk (z 2147482000)"
+[ 150.7]    hiddenBy       []
+[ 150.7]    context        {"lost": false, "webgl2": true, "ratio": 1, "drawing": "256x274", "attrs": "{\"alpha\":true,\"antialias\":true,\"depth\":true,\"failIfMajorPerformanceCaveat\":false,\"powerPreference\":\"low-power\",\"premultipliedAlpha\":true,\"preserveDrawingBuffer\":true,\"stencil\":true}"}
+[ 150.7]    frameNow       "15% of its picture holds something, 7.4% warm (gold or fire); 118 draw calls, 81346 triangles; error 0"
+[ 150.7]    contexts       ["webgl2 in phx-gold phx-gold-logo phx-calm phx-t3d", "webgl in phx-pool phx-pool-slot", "webgl2 LOST in -", "webgl LOST in -", "webgl2 LOST in -"]
+[ 150.7]    errors         []
+[ 150.7]    window         {"key": true, "main": true, "appActive": true, "firstResponderIsPage": true}
+[ 156.3]    frames the fire's loop drew in 5 s while she moves the pointer: 85
+[ 158.4] E. left alone for 45 seconds (the app rests), then touched
+[ 207.5]    frames the fire's loop drew in 4 s untouched, at rest: 0
+[ 213.1]    frames the fire's loop drew in 5 s touched again: 87
+[ 213.1]    what Home holds after the touch
+[ 213.1]    THREE          "128"
+[ 213.1]    PhxTripod      true
+[ 213.1]    PhxPool        true
+[ 213.1]    theme          "day"
+[ 213.1]    motion         "calm"
+[ 213.1]    reduced        false
+[ 213.1]    macReduce      true
+[ 213.1]    hasFocus       true
+[ 213.1]    hidden         false
+[ 213.1]    rest           false
+[ 213.1]    still          false
+[ 213.1]    home           "222,57 718x692 active"
+[ 213.1]    artBox         "650,121 266x285"
+[ 213.1]    inArt          ["span.phx-gold.phx-gold-logo.phx-calm 655,126 256x274"]
+[ 213.1]    tripod         "655,126 256x274"
+[ 213.1]    canvas         "655,126 256x274 | buffer 256x274 | style -"
+[ 213.1]    overItsMiddle  "div#secAsk (z 2147482000)"
+[ 213.1]    hiddenBy       []
+[ 213.1]    context        {"lost": false, "webgl2": true, "ratio": 1, "drawing": "256x274", "attrs": "{\"alpha\":true,\"antialias\":true,\"depth\":true,\"failIfMajorPerformanceCaveat\":false,\"powerPreference\":\"low-power\",\"premultipliedAlpha\":true,\"preserveDrawingBuffer\":true,\"stencil\":true}"}
+[ 213.1]    frameNow       "15.1% of its picture holds something, 7.4% warm (gold or fire); 118 draw calls, 81346 triangles; error 0"
+[ 213.1]    contexts       ["webgl2 in phx-gold phx-gold-logo phx-calm phx-t3d", "webgl in phx-pool phx-pool-slot", "webgl2 LOST in -", "webgl LOST in -", "webgl2 LOST in -"]
+[ 213.1]    errors         []
+[ 213.1]    window         {"key": true, "main": true, "appActive": true, "firstResponderIsPage": true}
+[ 219.9] F. Home again after the Guide
+[ 220.0]    THREE          "128"
+[ 220.0]    PhxTripod      true
+[ 220.0]    PhxPool        true
+[ 220.0]    theme          "day"
+[ 220.0]    motion         "calm"
+[ 220.0]    reduced        false
+[ 220.0]    macReduce      true
+[ 220.0]    hasFocus       true
+[ 220.0]    hidden         false
+[ 220.0]    rest           false
+[ 220.0]    still          false
+[ 220.0]    home           "222,57 718x692 active"
+[ 220.0]    artBox         "650,121 266x285"
+[ 220.0]    inArt          ["span.phx-gold.phx-gold-logo.phx-calm 655,126 256x274"]
+[ 220.0]    tripod         "655,126 256x274"
+[ 220.0]    canvas         "655,126 256x274 | buffer 256x274 | style -"
+[ 220.0]    overItsMiddle  "div#secAsk (z 2147482000)"
+[ 220.0]    hiddenBy       []
+[ 220.0]    context        {"lost": false, "webgl2": true, "ratio": 1, "drawing": "256x274", "attrs": "{\"alpha\":true,\"antialias\":true,\"depth\":true,\"failIfMajorPerformanceCaveat\":false,\"powerPreference\":\"low-power\",\"premultipliedAlpha\":true,\"preserveDrawingBuffer\":true,\"stencil\":true}"}
+[ 220.0]    frameNow       "15.3% of its picture holds something, 7.5% warm (gold or fire); 118 draw calls, 81346 triangles; error 0"
+[ 220.0]    contexts       ["webgl2 in phx-gold phx-gold-logo phx-calm phx-t3d", "webgl in phx-pool phx-pool-slot", "webgl2 LOST in -", "webgl LOST in -", "webgl2 LOST in -"]
+[ 220.0]    errors         []
+[ 220.0]    window         {"key": true, "main": true, "appActive": true, "firstResponderIsPage": true}
+[ 225.5]    frames the fire's loop drew in 5 s while she moves the pointer: 81
+[ 240.5]    terms: no terms shown
+[ 243.2]    protection prompt: none
+[ 243.2]    door: the owner orb
+[ 251.0] G. Home on the second opening
+[ 251.1]    THREE          "128"
+[ 251.1]    PhxTripod      true
+[ 251.1]    PhxPool        true
+[ 251.1]    theme          "day"
+[ 251.1]    motion         "calm"
+[ 251.1]    reduced        false
+[ 251.1]    macReduce      true
+[ 251.1]    hasFocus       true
+[ 251.1]    hidden         false
+[ 251.1]    rest           false
+[ 251.1]    still          false
+[ 251.1]    home           "222,57 718x692 active"
+[ 251.1]    artBox         "650,121 266x285"
+[ 251.1]    inArt          ["span.phx-gold.phx-gold-logo.phx-calm 655,126 256x274"]
+[ 251.1]    tripod         "655,126 256x274"
+[ 251.1]    canvas         "655,126 256x274 | buffer 256x274 | style -"
+[ 251.1]    overItsMiddle  "inside it: span.phx-gold.phx-gold-logo.phx-calm"
+[ 251.1]    hiddenBy       []
+[ 251.1]    context        {"lost": false, "webgl2": true, "ratio": 1, "drawing": "256x274", "attrs": "{\"alpha\":true,\"antialias\":true,\"depth\":true,\"failIfMajorPerformanceCaveat\":false,\"powerPreference\":\"low-power\",\"premultipliedAlpha\":true,\"preserveDrawingBuffer\":true,\"stencil\":true}"}
+[ 251.1]    frameNow       "15.1% of its picture holds something, 7.5% warm (gold or fire); 118 draw calls, 81346 triangles; error 0"
+[ 251.1]    contexts       ["webgl2 in phx-gold phx-gold-logo phx-calm phx-t3d", "webgl in phx-pool phx-pool-slot"]
+[ 251.1]    errors         []
+[ 251.1]    window         {"key": true, "main": true, "appActive": true, "firstResponderIsPage": true}
+[ 256.6]    frames the fire's loop drew in 5 s while she moves the pointer: 87
+[ 256.6] done

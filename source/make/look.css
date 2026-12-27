@@ -1,0 +1,40 @@
+/* ============ PHAISTOS: what stays of its first look (28 November 2026) ============
+   Its colours, surfaces and keys are design.css's now (gold, pastel yellow, white acrylic); here only the parts of the page it is made
+   from that Phaistos does not show: the top bar's own seal and words give way to Phaistos's logo and name. */
+.topbar .brand>*:not(.ph-brand){display:none !important}
+.topbar .brand{gap:0 !important;background:none !important;box-shadow:none !important}
+.ph-brand{display:inline-flex;align-items:center;gap:9px}
+.ph-brand .phl{width:46px;height:46px;margin:-7px 0 -7px -4px}
+.ph-word{height:19px;width:auto;fill:var(--ph-word);display:block}
+/* 3.74: the Guide's What's new key is no longer hidden here. It was hidden on 28 November, when its list spoke of another app's versions;
+   since 3.7 it lists Phaistos's own (whats_new.json), and from 3.64, when this sheet went missing from the page, it has shown. */
+/* ---------- 3.7 (29 November 2026): the loading page in Phaistos's own light blue and 3D gold, with depth. Her words: "even when it is
+   working and loading the colours on there are way too light and pale and does not really match the rest of the app's display the colours
+   on the loading page need to be adjusted to better fit the app and not look so faded and flat on the screen". It was the page's own,
+   moved off purple by lightness alone, so its ring, its bar's track and its words came out at a seventh of their strength. It stands in
+   the head, so it is dressed before the rest of the page arrives. ---------- */
+html #ing-boot{background:radial-gradient(120% 85% at 50% 0%,#dcecfa 0%,#eef6fd 38%,#f9fcff 72%,#ffffff 100%) !important;color:#1f3b57 !important}
+html #ing-boot .ib-card{padding:34px 30px 28px;border-radius:26px;background:linear-gradient(180deg,#ffffff 0%,#f5f9fe 100%);
+  box-shadow:inset 0 1px 0 #ffffff,inset 0 0 0 1px rgba(156,195,230,.55),0 2px 0 rgba(156,195,230,.55),0 14px 34px rgba(31,59,87,.14),0 34px 70px rgba(31,59,87,.10)}
+html #ing-boot .ib-seal img{border-radius:0 !important;filter:drop-shadow(0 2px 2px rgba(110,90,54,.30)) drop-shadow(0 10px 18px rgba(31,59,87,.18)) !important}
+html #ing-boot .ib-ring{border:3px solid rgba(186,158,105,.30) !important;border-top-color:#a58b5c !important;border-right-color:#d9c48c !important}
+html #ing-boot .ib-name{font:600 24px/1.1 "Cormorant Garamond","Cormorant","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif !important;
+  letter-spacing:.2em !important;text-transform:uppercase;color:#1f3b57 !important;margin-top:4px !important}
+html #ing-boot .ib-say{color:#2a4866 !important;font-weight:500}
+html #ing-boot .ib-bar{height:8px !important;background:linear-gradient(180deg,#d3e5f6,#e8f2fb) !important;box-shadow:inset 0 1px 2px rgba(31,59,87,.22),0 1px 0 #ffffff !important}
+html #ing-boot .ib-bar i{background:linear-gradient(90deg,#d9c48c 0%,#ba9e69 55%,#927c55 100%) !important;box-shadow:0 0 6px rgba(186,158,105,.45)}
+html #ing-boot .ib-pct{color:#3d6385 !important}
+html #ing-boot .ib-more{color:#2a4866 !important}
+html #ing-boot .ib-key{border:1px solid rgba(156,195,230,.7) !important;background:linear-gradient(180deg,#ffffff 0%,#f4f9fe 55%,#ddedfa 100%) !important;color:#1f3b57 !important;
+  box-shadow:inset 0 1px 0 #ffffff,0 2px 0 #a9cbea,0 6px 14px rgba(31,59,87,.14) !important}
+html #ing-boot .ib-key.ib-main{border-color:#927c55 !important;color:#3b2e14 !important;background:linear-gradient(180deg,#f3e6bd 0%,#d9c48c 48%,#ba9e69 100%) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 2px 0 #927c55,0 7px 16px rgba(110,90,54,.28) !important}
+html #ing-boot .ib-key:focus-visible{outline:3px solid #9cc3e6 !important}
+/* by night: black lacquer and the same gold */
+html #ing-boot.ib-night{background:radial-gradient(120% 85% at 50% 0%,#1d1a14 0%,#0d0d0d 46%,#000000 100%) !important;color:#f2e7c9 !important}
+html #ing-boot.ib-night .ib-card{background:linear-gradient(180deg,#171717 0%,#0f0f0f 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(186,158,105,.30),0 18px 44px rgba(0,0,0,.6)}
+html #ing-boot.ib-night .ib-name{color:#e9d9a8 !important}
+html #ing-boot.ib-night .ib-say,html #ing-boot.ib-night .ib-more{color:#dccfae !important}
+html #ing-boot.ib-night .ib-pct{color:#bfae86 !important}
+html #ing-boot.ib-night .ib-bar{background:linear-gradient(180deg,#1c1c1c,#262626) !important;box-shadow:inset 0 1px 2px rgba(0,0,0,.6) !important}
+html #ing-boot.ib-night .ib-key:not(.ib-main){background:linear-gradient(180deg,#232323,#1a1a1a) !important;color:#f2e7c9 !important;border-color:rgba(186,158,105,.35) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 2px 0 #000,0 6px 14px rgba(0,0,0,.5) !important}
