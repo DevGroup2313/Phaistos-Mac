@@ -1464,7 +1464,7 @@ def build(gift, out, key="phi", log=print):
     if len(rep.encode("utf-8")) > 100 * 1000 * 1000:
         sys.exit("make_phaistos.py: the page alone is %d bytes, too near GitHub's limit for one file" % len(rep.encode("utf-8")))
     # 27 December 2026 (her rule: each app stands on its own): the Gift edition carries Ingenium's kit store (the builder's: the build
-    # files of Ingenium's own apps). Phaistos shows no page that builds, so it is left out, as ../passes/next/drop_ingenium_kits.py
+    # files of Ingenium's own apps). Phaistos shows no page that builds, so it is left out, as ../passes/phaistos_388/drop_ingenium_kits.py
     # leaves it out of the page released before this rule (the same pattern, the same checks)
     rep, _kits = re.subn(r'\n?<script id="(?:ing-tail:)?ingenium-kit-bundle"[^>]*>[\s\S]*?</script>', "", rep)
     if re.search(r'<script id="(?:ing-tail:)?ingenium-kit-bundle"', rep) or not rep.rstrip().endswith("</html>"):

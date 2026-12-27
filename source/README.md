@@ -14,11 +14,11 @@ other Phaistos repositories (Phaistos-Windows, Phaistos-Fire-Tab and Phaistos-IO
 each device's copy of it.
 
 A change to Phaistos is a pass on this page: a short script in `passes/` that reads the page as it is and writes the next one,
-the way Carpe Diem's and The Forge's changes are made. A pass reads nothing of Ingenium or of any other app. `passes/next/` holds
-passes prepared for the next release:
+the way Carpe Diem's and The Forge's changes are made. A pass reads nothing of Ingenium or of any other app.
 
-- `drop_ingenium_kits.py` takes out a store of Ingenium's build kits that every Phaistos page carries and never uses (its notes
-  say why, and how it was checked).
+- `passes/phaistos_388` (Phaistos 3.88, 27 December 2026): the first pass. It takes out a store of Ingenium's build kits that every
+  Phaistos page carried and never used (`drop_ingenium_kits.py`, whose notes say why and how it was checked), sets the version and
+  adds a What is new line in Phaistos's eight languages (`phaistos388.py`). `release388.py` writes it into the four repositories.
 
 ## make/: the build that takes in a newer Ingenium (optional)
 

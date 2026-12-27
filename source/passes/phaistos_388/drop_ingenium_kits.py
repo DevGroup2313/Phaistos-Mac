@@ -1,4 +1,4 @@
-"""A pass prepared for Phaistos's next release (27 December 2026): its pages no longer carry a store of Ingenium's build kits.
+"""The first step of Phaistos 3.88 (27 December 2026; phaistos388.py runs it): its pages no longer carry a store of Ingenium's build kits.
 
 The owner's rule of 27 December 2026, that each app stands on its own: "I want my apps to not have any dependencies on any other apps,
 not even the ones that I make." Every Phaistos page (the Mac's, the Windows's, the Fire tablet's, the iPhone's and iPad's) carries a kit
