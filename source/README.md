@@ -30,6 +30,11 @@ the way Carpe Diem's and The Forge's changes are made. A pass reads nothing of I
   lines in the seven word lists and two lines of What is new in the eight languages (`phaistos390.py`); `t_studio390.js` tests it
   (24 checks); `release390.py` writes it into the four.
 
+- `passes/phaistos_391` (Phaistos 3.91, 27 December 2026): Settings's Sound card and the list of what each person's profile keeps
+  name Phaistos, not Ingenium (the owner's rule: Phaistos names Ingenium only where Ingenium is a provider); Opes's astrolabe draws at
+  most 24 pictures a second while only seen (20 on a screen that shows 60) and 30 under the pointer, as Ingenium 8.95's, still never
+  resting while seen; two lines of What is new in the eight languages (`phaistos391.py`); `release391.py` writes it into the four.
+
 ## make/: the build that takes in a newer Ingenium (optional)
 
 Phaistos was first made from Ingenium's Gift edition, its baby, as the owner said. `make/` holds the tools that made it, from 3.0
