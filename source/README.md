@@ -35,7 +35,10 @@ Screen's places, palettes and La Citadelle's pictures, its Cambridge recording, 
 Two things to know before running it:
 
 1. Phaistos 3.86 and 3.87 were made by changes to these tools that were never pushed to any repository, from an Ingenium Gift
-   edition (8.92) that was never published. So `make/` is the 3.85 build. Tried on 27 December 2026 with Ingenium 8.91's Gift
+   edition (8.92) that was never published. So `make/` was the 3.85 build. Later the same day those changes came here: the
+   notices, the street of Babylon (`scenes/`), What's new, `heads/` (the heads before their cities with their twelve instruments,
+   as 3.87 carries them), and `make_phaistos.py` and `phaistos_papers.py`, each merged line by line with this folder's own changes
+   of that day (both compile; neither has been run again since). The note below is as it was written before they came. Tried on 27 December 2026 with Ingenium 8.91's Gift
    edition, it stops at its own guard that keeps Ingenium's name out of the street of Babylon: the copy of the street here
    (`make/scenes/babylon.html.gz`, updated with Ingenium 8.91's sources for Phaistos 3.86) carries a comment that names Ingenium.
    The same tools did the same where they were. So taking in a newer Ingenium starts by bringing these tools up to the work of 3.86

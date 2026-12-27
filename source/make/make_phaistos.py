@@ -48,7 +48,7 @@ def ing(*parts):
                  "--ingenium <Ingenium-Mac-Mini/source/build> or INGENIUM_BUILD (Phaistos's own passes, in ../passes, need neither)")
     return os.path.join(ING_BUILD, *parts)
 import send_gold as SG  # noqa: E402  (3.56: the medallions in the Send key's gold)
-VERSION = "3.85"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
+VERSION = "3.87"  # (3.20 withdrawn) the version she sees in About and in What is new, and the one each build stamps (refresh_apps.py)
 LEDE = "Your quiet place on this device to talk, write code and choose the minds that help you."
 # (the lettering a neutral charcoal: a brown-black turned olive by night on the large dark surfaces it also coloured)
 INK, INK2, INK3, SHADE = "#252525", "#555452", "#625f5b", "60,50,30"  # 3.76: INK3 deeper (#868480 read 3.7 to 1 on white; #625f5b reads 6.35), so that every small grey word by Day reads
@@ -1434,6 +1434,12 @@ def build(gift, out, key="phi", log=print):
             sys.exit("make_phaistos.py: %s is named in the app (%r); Phaistos carries nothing of hers"
                      % (w, src[max(0, hit.start() - 60):hit.start() + 40]))
     s = street(s, log)
+    # 3.87: the heads of Mentes, Concordia, the Guide and Settings stand before their cities, their keys folded into one corner key, and
+    # each carries the instrument chosen of three of Phaistos's own, drawn live (heads/heads_build.py); put in before the checks below, so
+    # that their words, colours and pictures are checked as the rest of the page is
+    sys.path.insert(0, os.path.join(HERE, "heads"))
+    import heads_build   # noqa: E402
+    s = heads_build.heads_into(s, os.path.join(HERE, "pool.js"), log)
     gl = quiet_check(s)
     if gl:
         for what, at in gl[:20]:
@@ -1454,13 +1460,18 @@ def build(gift, out, key="phi", log=print):
     # 3.61: and its own copy of Clavis (wb-clavis-page, for the browser's search: modules/r430.js fetches it with ingFill before it reads
     # it), beside the page too: with Clavis 207 inside it, the page alone was 101,209,959 bytes, past the guard below. The apps carry the
     # page whole as before (each repository's tools/carried.py puts back every block that names its file, whatever its name)
-    rep, files = CR.split(s, base=os.path.join(HERE, "scenes"), also=("wb-clavis-page",))
+    # 3.86: and the Quiet Screen's three largest lands, the elven valley's and Velaris's with their filmed falls and the quiet scenes' lake
+    # (ing-quiet-place-vale, -city and -lake: the screen's wiring fetches each with ingFill the first time it is wanted, places.py); with them
+    # inside it and the translations of Ingenium 8.90 and 8.91, the page alone would pass 101 MB
+    LANDS_BESIDE = ("ing-quiet-place-vale", "ing-quiet-place-city", "ing-quiet-place-lake")
+    rep, files = CR.split(s, base=os.path.join(HERE, "scenes"), also=("wb-clavis-page",) + LANDS_BESIDE)
     # 3.57: and the Quiet Screen's flowers (their pictures, ing-scene-qsc-flowers), beside the page too: the page alone would pass
     # GitHub's limit for one file with them inside it
     # 3.61: and La Citadelle's visit (its pictures, ing-scene-citadelle)
-    if sorted(n for n, _ in files) != ["carried-ing-scene-babylon.txt", "carried-ing-scene-citadelle.txt", "carried-ing-scene-qsc-flowers.txt",
+    if sorted(n for n, _ in files) != ["carried-ing-quiet-place-city.txt", "carried-ing-quiet-place-lake.txt", "carried-ing-quiet-place-vale.txt",
+                                       "carried-ing-scene-babylon.txt", "carried-ing-scene-citadelle.txt", "carried-ing-scene-qsc-flowers.txt",
                                        "carried-wb-clavis-page.txt"]:
-        sys.exit("make_phaistos.py: the page would carry beside it %s, not the street, the visit, the flowers and Clavis alone" % [n for n, _ in files])
+        sys.exit("make_phaistos.py: the page would carry beside it %s, not the street, the visit, the flowers, three lands and Clavis alone" % [n for n, _ in files])
     if len(rep.encode("utf-8")) > 100 * 1000 * 1000:
         sys.exit("make_phaistos.py: the page alone is %d bytes, too near GitHub's limit for one file" % len(rep.encode("utf-8")))
     # 27 December 2026 (her rule: each app stands on its own): the Gift edition carries Ingenium's kit store (the builder's: the build

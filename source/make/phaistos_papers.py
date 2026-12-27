@@ -342,6 +342,9 @@ def notices():
     text = base + "\n\n" + "\n\n".join(parts) + "\n"
     # the same length, so the licence blocks keep their lines: "Ingenium uses it under" becomes "Phaistos uses it under"
     text = text.replace("Ingenium uses it", "Phaistos uses it")
+    # 3.86 (26 December 2026): the note on the film no longer carried names the version by which it went, in Phaistos's own numbers
+    # (Ingenium 8.91 was made into Phaistos 3.85); the same length, so the lines keep their place
+    text = text.replace("(Until 8.91 the elven valley", "(Until 3.85 the elven valley")
     if NOT_SAID in text.lower():
         bad = [l for l in text.split("\n") if NOT_SAID in l.lower()]
         sys.exit("phaistos_papers: Phaistos's notices would name the other app: " + " / ".join(bad[:3]))

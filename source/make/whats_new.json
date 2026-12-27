@@ -2,6 +2,30 @@
   "_about": "Phaistos's own What is new, newest first, in Phaistos's own words. It names no other app, except Ingenium where she asked for it (21 December 2026: \"adding Ingenium into Phaistos' provider list\"): there Ingenium's name is written with an invisible word joiner (U+2060) inside it, so that Phaistos's renaming of the name it came with (runtime.js) leaves it, and make_phaistos.py still refuses the name written plainly. make_phaistos.py puts this list in place of the list the page it is made from carries, and makes nothing when the version it makes has no line here, or a line names a later version.",
   "lines": [
     [
+      "3.87",
+      "Mentes, Concordia, the Guide and Settings now open on their cities: Babylon, the Roman Forum, Alexandria and Athens, by Day and by Night. Drag to look along each city, come nearer, and press a building to read its name. The round key in each head’s top right corner holds the city’s keys and its places."
+    ],
+    [
+      "3.87",
+      "Each of these four heads now carries an instrument of Phaistos’s own, drawn live, and the key beside the city’s lets you choose among three: a cylinder seal, a water clock or an armillary sphere for Mentes; a Roman balance, a lyre or bronze bells for Concordia; the lantern of the Pharos, a library scroll or the Phaistos Disc for the Guide; the Tower of the Winds, a Greek sundial or a balance wheel for Settings. Each moves under your pointer and answers a press; the Guide’s and Settings’s open their rooms. Your choice is kept on this device."
+    ],
+    [
+      "3.87",
+      "The words of these heads now stand over their cities with no pale haze behind them."
+    ],
+    [
+      "3.86",
+      "On the Quiet Screen, the waterfalls of the elven valley and of Velaris are now real water, filmed at real falls in Yosemite and in the Grand Canyon. Each stands where such a fall would: the great falls at the head of their valleys, down a high cliff, and the elven valley’s two small falls over the edge of a cliff, out of a wood and down into trees. Before, the water was drawn by the app, and it had left dark stains on the rock; they are gone. The makers of the films are named in the notices of the work of others."
+    ],
+    [
+      "3.86",
+      "Four quiet scenes join the cities on the Quiet Screen: the Moonlit lake, the Moon in mist, Dusk and the Lantern, each by Day and by Night, on one calm lake. They are in the list of places, under Quiet scenes."
+    ],
+    [
+      "3.86",
+      "Over Velaris by Night, a river of stars now rises beside the domed house and crosses the sky, with a crescent moon and its path on the water, in a deep blue without purple. In the elven valley the moon hangs in the free part of the sky, clear of the words. In every place the water’s mirror is truer: far off, lamps and walls run into soft upright streaks, as on real water; before, they broke into small squares."
+    ],
+    [
       "3.85",
       "On Mentes, Concordia, the Guide and Settings, the title and the words at the head of the page show again in narrower windows, on phones and on tablets. The picture of the water had covered them there, and only the gold medallion was left to see."
     ],
