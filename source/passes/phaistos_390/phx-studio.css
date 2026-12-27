@@ -1,0 +1,110 @@
+/* PHAISTOS | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. See LICENCE.txt.
+   Phaistos's own Author Studio (Phaistos 3.90): its panel, the lift, the chosen ring, the bar and the look panel. Phaistos's own colour
+   names throughout, so each look follows the theme at once: by day ivory slabs, antique gold and ink; by night the navy slabs,
+   the silver blue and the night's gold. Flat at rest, raised under the pointer, sunk when pressed; no tint under the pointer; no
+   purple (Phaistos's guard); no flex gap (older browsers). */
+:root { --phxau-w: 320px; --phxau-gold: #8a6a2c; --phxau-blue: #2f4d7c; --phxau-ink: var(--ink-1); --phxau-soft: var(--ink-3);
+  --phxau-ring: #b88a3a; --phxau-lift: rgba(138, 115, 68, .55); }
+[data-theme="night"] { --phxau-gold: #e0c27a; --phxau-blue: #a9c1e4; --phxau-ring: #e0c27a; --phxau-lift: rgba(205, 215, 229, .62); }
+/* ink and soft ink are read where the theme is set (the body), so each takes its own value by day and by night */
+body { --phxau-ink: var(--ink-1); --phxau-soft: var(--ink-3); }
+
+/* the page makes way for the panel, which stands beside Phaistos's own floating keys */
+html.phx-au-on .shell { padding-right: calc(76px + var(--phxau-w) + 20px + env(safe-area-inset-right, 0px)); }
+
+/* a part under the pointer lifts; the part chosen wears the gold ring; a part deleted is gone */
+html.phx-au-on section.section .phx-au-up { outline: 2px solid var(--phxau-lift); outline-offset: 3px; border-radius: 8px; cursor: pointer;
+  box-shadow: 0 10px 24px rgba(60, 50, 30, .16), 0 2px 6px rgba(60, 50, 30, .10); transform: translateY(-2px); transition: transform .12s ease, box-shadow .12s ease; }
+html.phx-au-on section.section .phx-au-up:active { transform: translateY(1px); box-shadow: inset 0 2px 6px rgba(60, 50, 30, .2); transition-duration: .05s; }
+html.phx-au-on body[data-theme="night"] section.section .phx-au-up { box-shadow: 0 12px 28px rgba(5, 14, 31, .6), 0 2px 6px rgba(5, 14, 31, .45); }
+html.phx-au-on body[data-theme="night"] section.section .phx-au-up:active { box-shadow: inset 0 2px 7px rgba(5, 14, 31, .65); }
+html.phx-au-on section.section .phx-au-ch { outline: 2px solid var(--phxau-ring); outline-offset: 3px; border-radius: 8px; }
+@media (prefers-reduced-motion: reduce) { html.phx-au-on section.section .phx-au-up, html.phx-au-on section.section .phx-au-up:active { transform: none; transition: none; } }
+[data-phx-hidden] { display: none !important; }
+.phx-au-was { display: none !important; }
+
+/* the owner's own words, a copy, and words being written */
+.phx-au-add { margin: .5em 0; color: var(--ink-2); line-height: 1.55; white-space: pre-wrap; }
+.phx-au-inert { display: inline-block; pointer-events: none; }
+.phx-au-new { min-height: 1.6em; outline: 2px dashed var(--phxau-ring); outline-offset: 3px; border-radius: 6px; padding: 2px 4px; }
+.phx-au-new:empty::before { content: attr(data-ph); color: var(--ink-3); }
+.phx-au-editing { outline: 2px dashed var(--phxau-ring); outline-offset: 2px; border-radius: 4px; white-space: pre-wrap; cursor: text; }
+
+/* the top bar's key */
+#phxAuKey .phx-au-ico { width: 13px; height: 13px; margin-right: 5px; vertical-align: -2px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* the keys of the panel, the bar and the look: flat at rest, raised under the pointer, sunk when pressed */
+.phx-au-k { display: inline-flex; align-items: center; justify-content: center; height: 30px; margin: 2px 1px; padding: 0 9px; border-radius: 9px; border: 1px solid transparent;
+  background: transparent; color: var(--ink-2); font: 600 12.5px/1 inherit; font-family: inherit; white-space: nowrap; cursor: pointer; transition: transform .1s ease, box-shadow .1s ease; }
+.phx-au-k:hover { background: var(--card); border-color: var(--hairline); color: var(--ink-1); box-shadow: var(--pop, 0 2px 6px rgba(60, 50, 30, .14)); transform: translateY(-1px); }
+.phx-au-k:active { box-shadow: inset 0 2px 5px rgba(60, 50, 30, .18); transform: translateY(1px); transition-duration: .05s; }
+.phx-au-k[disabled] { opacity: .45; cursor: default; box-shadow: none; transform: none; background: transparent; border-color: transparent; }
+.phx-au-k.sm { height: 26px; padding: 0 7px; font-size: 11.5px; }
+.phx-au-k.primary { background: var(--accent); color: #fff; }
+.phx-au-k.primary:hover { background: var(--accent); color: #fff; }
+[data-theme="night"] .phx-au-k.primary, [data-theme="night"] .phx-au-k.primary:hover { background: var(--accent-deep); color: #fff; }
+.phx-au-k.danger { color: var(--bad); }
+.phx-au-k.on { color: var(--ink-1); font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--phxau-ring); }
+[data-theme="night"] .phx-au-k:hover { background: var(--card-hi); }
+
+/* the bar beside the part chosen */
+.phx-au-bar { position: fixed; z-index: 2600; display: flex; flex-wrap: wrap; align-items: center; padding: 5px 6px; border-radius: 14px; background: var(--card);
+  border: 1px solid var(--hairline); box-shadow: 0 1px 0 rgba(60, 50, 30, .06), 0 10px 28px rgba(60, 50, 30, .14); }
+[data-theme="night"] .phx-au-bar, [data-theme="night"] .phx-au-look, [data-theme="night"] .phx-au { box-shadow: 0 1px 0 rgba(5, 14, 31, .5), 0 14px 34px rgba(5, 14, 31, .55); }
+.phx-au-bar[hidden] { display: none; }
+.phx-au-what { max-width: 160px; margin: 0 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-3); font-size: 12px; font-weight: 600; }
+
+/* the look panel */
+.phx-au-look { position: fixed; z-index: 2601; max-width: 580px; padding: 8px 10px; border-radius: 14px; background: var(--card); border: 1px solid var(--hairline); box-shadow: 0 10px 28px rgba(60, 50, 30, .14); }
+.phx-au-row { display: flex; flex-wrap: wrap; align-items: center; padding: 3px 0; border-top: 1px solid var(--hairline); }
+.phx-au-row:first-child { border-top: 0; }
+.phx-au-lab { width: 92px; margin-right: 6px; color: var(--ink-3); font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.phx-au-sw { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 50%; border: 1px solid var(--hairline); }
+.phx-au-sw-gold { background: var(--phxau-gold); } .phx-au-sw-blue { background: var(--phxau-blue); } .phx-au-sw-ink { background: var(--phxau-ink); } .phx-au-sw-soft { background: var(--phxau-soft); }
+
+/* the panel */
+.phx-au { position: fixed; z-index: 120; top: 48px; right: calc(76px + env(safe-area-inset-right, 0px)); bottom: 16px; width: var(--phxau-w); overflow-y: auto; scrollbar-width: none;
+  padding: 14px 14px 18px; border-radius: 18px; background: var(--card); border: 1px solid var(--hairline); color: var(--ink-1); box-shadow: 0 1px 0 rgba(60, 50, 30, .06), 0 12px 30px rgba(60, 50, 30, .14); }
+.phx-au::-webkit-scrollbar { display: none; }
+.phx-au-dh { display: flex; align-items: center; }
+.phx-au-seal { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin-right: 10px; flex: none; border-radius: 50%;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 2px 6px rgba(60, 50, 30, .25); }
+/* the seal's gold by day and its silver by night, set firmly: Phaistos's own day rules would otherwise tint it pale */
+aside.phx-au .phx-au-dh .phx-au-seal { background: radial-gradient(circle at 35% 30%, #f3e2b3, #caa24a 58%, #8a6a2c) !important; }
+body[data-theme="night"] aside.phx-au .phx-au-dh .phx-au-seal { background: radial-gradient(circle at 35% 30%, #e8eef7, #8aa2c2 58%, #394c71) !important; }
+.phx-au-seal .phx-au-ico { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.phx-au-dt { flex: 1 1 auto; min-width: 0; }
+.phx-au-dt h2 { margin: 0; font-family: "Cormorant Garamond", Cormorant, Georgia, serif; font-size: 20px; font-weight: 600; color: var(--ink-1); }
+.phx-au-pg { margin: 1px 0 0; color: var(--phxau-gold); font-size: 12.5px; font-weight: 600; }
+.phx-au-tabs { display: flex; margin: 10px 0 4px; border-bottom: 1px solid var(--hairline); }
+.phx-au-tab { margin-right: 14px; padding: 6px 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--ink-3); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.phx-au-tab:hover { color: var(--ink-1); }
+.phx-au-tab[aria-selected="true"] { color: var(--ink-1); border-bottom-color: var(--phxau-ring); }
+.phx-au-hint { margin: 10px 0 6px; color: var(--ink-2); font-size: 12.5px; line-height: 1.45; }
+.phx-au-dk { display: flex; flex-wrap: wrap; margin: 0 -2px 6px; }
+.phx-au-blk { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--hairline); }
+.phx-au-blk h3 { margin: 0 0 6px; color: var(--ink-3); font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.phx-au-parts, .phx-au-log { list-style: none; margin: 0; padding: 0; }
+.phx-au-parts li, .phx-au-log li { display: flex; align-items: center; justify-content: space-between; padding: 3px 0; font-size: 12.5px; line-height: 1.35; }
+.phx-au-parts li + li, .phx-au-log li + li { border-top: 1px solid var(--hairline); }
+.phx-au-pk { display: inline-flex; flex: none; margin-left: 6px; }
+.phx-au-name { min-width: 0; padding: 2px 0; border: 0; background: none; color: var(--phxau-blue); font: inherit; font-size: 12.5px; font-weight: 600; text-align: left; text-decoration: underline;
+  text-underline-offset: 2px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.phx-au-name:hover { color: var(--ink-1); }
+.phx-au-parts li.off .phx-au-name { color: var(--ink-3); text-decoration: line-through; cursor: default; }
+.phx-au-lw { flex: 1 1 auto; min-width: 0; margin-right: 6px; color: var(--ink-2); }
+.phx-au-lt { flex: none; margin-right: 6px; color: var(--ink-3); font-size: 11px; }
+.phx-au-none { color: var(--ink-3); font-size: 12.5px; }
+
+/* one message at a time, beside the panel */
+.phx-au-toast { position: fixed; z-index: 2700; bottom: 22px; right: calc(76px + var(--phxau-w) + 34px); max-width: 380px; padding: 10px 14px; border-radius: 12px; background: var(--card);
+  color: var(--ink-1); border: 1px solid var(--hairline); border-left: 3px solid var(--phxau-ring); box-shadow: 0 10px 28px rgba(60, 50, 30, .16); font-size: 13px; }
+.phx-au-toast.bad { border-left-color: var(--bad); }
+[data-theme="night"] .phx-au-toast { box-shadow: 0 12px 30px rgba(5, 14, 31, .6); }
+
+/* a phone: the panel becomes a sheet at the foot of the window */
+@media (max-width: 900px) {
+  .phx-au { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 42vh; }
+  html.phx-au-on .shell { padding-right: calc(76px + env(safe-area-inset-right, 0px)); padding-bottom: 44vh; }
+  .phx-au-toast { right: 16px; bottom: calc(42vh + 16px); }
+}

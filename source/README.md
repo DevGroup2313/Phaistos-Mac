@@ -24,6 +24,12 @@ the way Carpe Diem's and The Forge's changes are made. A pass reads nothing of I
   behind), and the scroll's paper painted again; Settings and the Guide in heads as tall as Mentes's, raised in gold; four lines of
   What is new in the eight languages (`phaistos389.py`, whose notes say each change). `release389.py` writes it into the four.
 
+- `passes/phaistos_390` (Phaistos 3.90, 27 December 2026): Phaistos's own Author Studio, its first, at the owner's word on its preview
+  ("Build Phaistos studio"): `phx-studio.js` and `phx-studio.css` (a key in the top bar; The page, Changes and Versions; its changes kept
+  on the device as data, laid on each page, holding in every language; chats, notes, fields and the apps inside never changed), its 76
+  lines in the seven word lists and two lines of What is new in the eight languages (`phaistos390.py`); `t_studio390.js` tests it
+  (24 checks); `release390.py` writes it into the four.
+
 ## make/: the build that takes in a newer Ingenium (optional)
 
 Phaistos was first made from Ingenium's Gift edition, its baby, as the owner said. `make/` holds the tools that made it, from 3.0
