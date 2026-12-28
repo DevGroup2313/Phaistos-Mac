@@ -42,6 +42,14 @@ the way Carpe Diem's and The Forge's changes are made. A pass reads nothing of I
   own (Settings, Look and feel); Home's Write key in butter yellow; Settings says Phaistos calls you; six lines of What is new in the
   eight languages (`phaistos392.py`). `stills392.js` draws the stills from the page itself (kept in `make/renders/pool392`),
   `embed392.py` lays them in, and `release392.py` writes it into the four.
+- `passes/phaistos_393` (Phaistos 3.93, 28 December 2026): more of Phaistos in your language. Ingenia's folders (the drawer, each
+  folder's notes and timeline, and what Ingenia says as it makes folders and brings their notes up to date), Schedae's filters and the
+  headings of its days, the names of its papers, the headings of the chat lists, the Engine card and its keys, Memoria's plates, some
+  keys of the browser and the names of the rows in Display; and every line of What is new, from 3.92 back to the first version. Each of
+  the seven word lists takes 394 lines whole, 3 with parts inside and 121 with changing parts, from `words393.json`, Phaistos's own copy
+  of them, made by Phaistos's own rules for its word lists (those of `make/make_phaistos.py`), with one change: its own papers and its
+  own What is new keep their translations though they name a purple thing. Three lines of What is new in the eight languages
+  (`phaistos393.py`, whose notes say each step). `release393.py` writes it into the four.
 
 ## make/: the build that takes in a newer Ingenium (optional)
 
