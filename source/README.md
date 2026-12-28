@@ -50,6 +50,14 @@ the way Carpe Diem's and The Forge's changes are made. A pass reads nothing of I
   of them, made by Phaistos's own rules for its word lists (those of `make/make_phaistos.py`), with one change: its own papers and its
   own What is new keep their translations though they name a purple thing. Three lines of What is new in the eight languages
   (`phaistos393.py`, whose notes say each step). `release393.py` writes it into the four.
+- `passes/phaistos_394` (Phaistos 3.94, 28 December 2026): English (UK) and English (US) in the language list, at the owner's word
+  ("British English and American English in every app's language chooser"). English (UK) stays first and is still the language of a
+  device set to English until a person chooses another. English (US) has a word list of its own (`ing-lang-en-US`), made from the
+  lines Phaistos's seven word lists know, each in American spelling, with `en_us394.json`, Phaistos's own copy of the spellings that
+  differ, of the few words the United States says otherwise and of the American forms of a date; a date in figures surely written
+  in the British order is written in the American order. The language key, its list, the doors' list and Settings's list show
+  which English is set, the flag of the United States for English (US). One line of What is new in the eight languages
+  (`words394.json`). `t_us394.js` tests it (33 checks, by Day and by Night); `release394.py` writes it into the four.
 
 ## make/: the build that takes in a newer Ingenium (optional)
 
