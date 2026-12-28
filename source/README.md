@@ -34,6 +34,14 @@ the way Carpe Diem's and The Forge's changes are made. A pass reads nothing of I
   name Phaistos, not Ingenium (the owner's rule: Phaistos names Ingenium only where Ingenium is a provider); Opes's astrolabe draws at
   most 24 pictures a second while only seen (20 on a screen that shows 60) and 30 under the pointer, as Ingenium 8.95's, still never
   resting while seen; two lines of What is new in the eight languages (`phaistos391.py`); `release391.py` writes it into the four.
+- `passes/phaistos_392` (Phaistos 3.92, 28 December 2026): Settings and the Guide without the gold of 3.89, wearing the cards and keys of
+  the other pages; every head as wide as the page beneath it and taller on a larger screen, Home's page too; each page whole at once
+  (each head's still picture is its own city, laid where the live city will stand, and each instrument shows its own still picture
+  until it is drawn); cooler (15 pictures a second when left alone, none while the window is not in front); the instruments as tall as
+  their heads, worked by a press anywhere near them, and larger corner keys; the words over the cities stronger, or on a card of their
+  own (Settings, Look and feel); Home's Write key in butter yellow; Settings says Phaistos calls you; six lines of What is new in the
+  eight languages (`phaistos392.py`). `stills392.js` draws the stills from the page itself (kept in `make/renders/pool392`),
+  `embed392.py` lays them in, and `release392.py` writes it into the four.
 
 ## make/: the build that takes in a newer Ingenium (optional)
 
