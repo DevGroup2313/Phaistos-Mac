@@ -138,6 +138,13 @@ the way Carpe Diem's and The Forge's changes are made. A pass reads nothing of I
   `places402.py` lays each Day picture (WebP) and its sun into its city's block, `phaistos402.py` makes the page, `release402.py`
   writes it into the four repositories, `lines402.py` holds one line of What is new in the eight languages, and `t_days402.js` checks
   that each city carries its Day picture, the size of its Night one, by Day and by Night, with no page error.
+- `passes/phaistos_403` (Phaistos 4.03, 29 December 2026): the Quiet Screen's real sky. Its painted clouds give way to a real photograph
+  of fair-weather cumulus (Kloofendal 48d, Poly Haven, CC0), all round the horizon: by Day in Phaistos's own sky colours or in the
+  photograph's true colours (her choice in the screen's panel: Sky, Day sky), by Night moonlit, in front of the moon and hiding the stars
+  behind it. `sky/` holds the picture (no pixel in purple's hues: `no_purple_sky.py`), its measures and `patch_qs52_sky.py`;
+  `phaistos403.py` makes the page (the patch, Phaistos's own sky colours and its purple guard, the panel's words in the eight languages),
+  `release403.py` writes it into the four repositories, `lines403.py` holds one line of What is new, and `t_sky403.js` checks the four
+  looks (both Day skies), the panel's choice and that no colour of the sky is in purple's hues.
 
 ## make/: the build that takes in a newer Ingenium (optional)
 
