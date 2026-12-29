@@ -157,6 +157,14 @@ the way Carpe Diem's and The Forge's changes are made. A pass reads nothing of I
   arrives (the page's "qsc-land"), it chooses its light again and redraws if Day or Night changed. With 5.2's robustness (the sky's block
   looked for again until found; the Day sky's row always offered). `phaistos405.py` (the pass), `release405.py`, `lines405.py` (What is
   new), `t_first405.js` (the very first opening by Day and by Night).
+- `passes/phaistos_406` (Phaistos 4.06, 29 December 2026): Blender 5.0, 5.1 and 5.2 on Opes, at the owner's words of Blender 5.0, 5.1
+  and 5.2 beside the newest ("I want all of them added", 29 December). On a Mac with Apple silicon only, each is got from Blender's
+  own site, checked against the fingerprint its makers list, and kept as its own copy, in its own folder with its own settings and
+  add-ons, so a scene opens in the Blender that made it (`blenders406.py`, applied to `phaistos_app.py` by `release406.py`); on Opes's
+  page (`opes_page406.py`) each has its own row and keys, shown only where the computer app lists it. `phaistos406.py` makes the
+  page, `words406.py` holds their words in the seven other lists, `lines406.py` one line of What is new in the eight languages.
+  `t_blenders406.py` tests the computer app's side (with stand-in Blenders; with `--real`, Blender 5.0.1 for Linux got for real),
+  `t_opes406.js` the page, by Day and by Night.
 
 ## make/: the build that takes in a newer Ingenium (optional)
 
