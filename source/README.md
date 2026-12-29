@@ -152,6 +152,11 @@ the way Carpe Diem's and The Forge's changes are made. A pass reads nothing of I
   purple's hues in every light of the hour (4.03's own tests found a faint lavender in the evening light); `release404.py` writes it
   into the four repositories, `lines404.py` holds one line of What is new, and `t_home404.js` checks the Home head in the four looks
   (`../phaistos_403/t_sky403.js` still checks the Quiet Screen's sky, now in the evening light too).
+- `passes/phaistos_405` (Phaistos 4.05, 29 December 2026): the Quiet Screen 5.3. Opened for the very first time by Day, before its
+  place's land had been unpacked, the Quiet Screen took the moon's light and the keys of the night and kept them; now, when the land
+  arrives (the page's "qsc-land"), it chooses its light again and redraws if Day or Night changed. With 5.2's robustness (the sky's block
+  looked for again until found; the Day sky's row always offered). `phaistos405.py` (the pass), `release405.py`, `lines405.py` (What is
+  new), `t_first405.js` (the very first opening by Day and by Night).
 
 ## make/: the build that takes in a newer Ingenium (optional)
 
