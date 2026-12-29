@@ -100,6 +100,15 @@ the way Carpe Diem's and The Forge's changes are made. A pass reads nothing of I
   time's old key gives way, and the day colour guard leaves the panel alone). `phaistos398.py` puts it into the page with its words
   in the seven lists (`words398.py`), American English (`en_us398.json`) and two lines of What is new in the eight languages
   (`lines398.py`); `release398.py` writes the version lines. `t_sky398.js` tests the page in the four looks and in every language.
+- `passes/phaistos_399` (Phaistos 3.99, 29 December 2026): Opes's programs beside Blender, at the owner's approval of the
+  recommendations for Opes ("I approve of all of your recommendations, please build them all into both Ingenium and Phaistos and
+  really push both apps and expand and enhance them both further"). Krita 6.0.5, Inkscape 1.4.4, FFmpeg 9.1 and glTF Transform 4.5.1
+  are got the way Blender is, each checked against the fingerprint read on 29 December 2026 from its makers' (or, for FFmpeg, whose
+  makers publish its source only, its builders') own list, each in its own folder (`opes_app399.py`, applied to `phaistos_app.py` by
+  `release399.py`); on Opes's page (`opes_page399.py`, `opes_page399.js`) each says where it comes from and has its own keys, and a
+  work in Made in Opes gains its film from Day to Night (FFmpeg) and its picture opened in Krita. `words399.py` holds their words in
+  the seven other lists, `lines399.py` one line of What is new in the eight languages. `t_opes399.py` tests the computer app's side
+  (with a stand-in server; with `--real`, glTF Transform got from npm for real), `t_opes399.js` the page, by Day and by Night.
 
 ## make/: the build that takes in a newer Ingenium (optional)
 
