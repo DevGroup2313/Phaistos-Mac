@@ -29,7 +29,9 @@ let pass = 0, fail = 0; const ok = (c, m, d) => { if (c) pass++; else fail++; co
   const setDs = async (v) => {
     await p.evaluate(() => { const k = [...document.querySelectorAll('button')].find(x => /view and its light/i.test(x.getAttribute('aria-label') || '')); if (k) k.click(); });
     await p.waitForTimeout(1200);
-    const done = await p.evaluate((v) => { const t = document.querySelector('[data-qsc-cfg="ds"][data-qsc-v="' + v + '"]'); if (!t) return false; t.click(); return t.getAttribute('aria-pressed') === 'true'; }, v);
+    const found = await p.evaluate((v) => { const t = document.querySelector('[data-qsc-cfg="ds"][data-qsc-v="' + v + '"]'); if (!t) return false; t.click(); return true; }, v);
+    // the panel draws its row again after a press: the choice is read once it has (read at once, it was sometimes the row before the press)
+    const done = found && await p.waitForFunction((v) => { const t = document.querySelector('[data-qsc-cfg="ds"][data-qsc-v="' + v + '"]'); return !!t && t.getAttribute('aria-pressed') === 'true'; }, v, { timeout: 3000, polling: 100 }).then(() => true, () => false);
     await p.evaluate(() => { const c = [...document.querySelectorAll('button')].find(x => /^close$/i.test(x.getAttribute('aria-label') || x.textContent.trim())); if (c) c.click(); });
     await p.waitForTimeout(800); return done; };
   for (const [pal, th] of [['sky', 'day'], ['blush', 'day'], ['sky', 'night'], ['blush', 'night']]) {
