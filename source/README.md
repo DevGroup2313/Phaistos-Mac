@@ -109,6 +109,15 @@ the way Carpe Diem's and The Forge's changes are made. A pass reads nothing of I
   work in Made in Opes gains its film from Day to Night (FFmpeg) and its picture opened in Krita. `words399.py` holds their words in
   the seven other lists, `lines399.py` one line of What is new in the eight languages. `t_opes399.py` tests the computer app's side
   (with a stand-in server; with `--real`, glTF Transform got from npm for real), `t_opes399.js` the page, by Day and by Night.
+- `passes/phaistos_400` (Phaistos 4.00, 29 December 2026): the Quiet Screen all round, at her answer of how its places become
+  navigable ("Views first, then 3D"). The lake of the four quiet scenes was rendered all round in Blender from three spots (the
+  middle of the lake, by the island, by the wooded point), by Night and by Day, on GitHub's machines (Ingenium's ring tools); each is
+  scaled to 12288 wide (`scale_ring400.py`; WebP holds no picture over 16383) and carried beside the page as WebP
+  (carried-ing-quiet-place-lake.txt, _lake_b.txt, _lake_c.txt, each named in the page with its size and fingerprint). `qs_ring400.py`
+  lets the screen turn all the way round; `qs_spots400.py` puts a small light on the water toward each other spot, which takes the boat
+  there; `places400.py` wires the spots and the pictures (and lays in the ancient cities by Day, once rendered: none yet).
+  `phaistos400.py` makes the page, `release400.py` writes it and its three files into the four repositories, `lines400.py` holds
+  one line of What is new in the eight languages, and `t_qs400.js` tests the screen by Day and by Night.
 
 ## make/: the build that takes in a newer Ingenium (optional)
 
