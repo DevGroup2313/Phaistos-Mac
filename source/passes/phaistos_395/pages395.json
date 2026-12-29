@@ -1,0 +1,4 @@
+{"selling": false, "currency": "GBP",
+ "prices": {"one": {"once": 4.99, "month": 0.99}, "plus": {"once": 7.99, "month": 1.49}, "pro": {"once": 12.99, "month": 2.49}},
+ "ways": {"keys": true, "stores": false, "web": false}, "web": "",
+ "_about": "Phaistos 3.95's sheet for its paid pages. selling false: no page is closed for anyone. The prices are the samples shown in the approved preview; the owner sets her own before selling begins."}

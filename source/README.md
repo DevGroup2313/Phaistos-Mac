@@ -58,6 +58,18 @@ the way Carpe Diem's and The Forge's changes are made. A pass reads nothing of I
   in the British order is written in the American order. The language key, its list, the doors' list and Settings's list show
   which English is set, the flag of the United States for English (US). One line of What is new in the eight languages
   (`words394.json`). `t_us394.js` tests it (33 checks, by Day and by Night); `release394.py` writes it into the four.
+- `passes/phaistos_395` (Phaistos 3.95, 29 December 2026): the paid pages, as approved on their preview, with selling off. The
+  owner's words: "I want you to also add the the different payable tiers inside of Phaistos for its premium features such as the
+  Vesta, Ingenia, and Memoria pages as well as the Adamas pages"; of the preview, "I approve of the previews, please build them into
+  the app". Each of Vesta, Memoria, Ingenia and Adamas on its own, Plus (Vesta and Memoria) or Pro (all four, for less), once to
+  keep or each month. A page a version sells and a device holds no key for shows the plaque in place of its contents. A key is a
+  small file signed with the owner key and checked on the device with the public keys the page already trusts for the owner's
+  permissions; nothing is sent anywhere. Settings, in its Ownership room: Your pages, and, only where the owner key was brought in,
+  Selling these pages (See Phaistos as a buyer, prices kept as a draft, ways to pay, Make a key). The stores need the owner's
+  developer accounts and cannot be switched on yet. `pages395.json` is the sheet this version carries (selling false: every page
+  stays open for everyone). `phx-pages.js` and `phx-pages.css` are the module and its four looks; `lines395.py` holds its words in
+  the seven languages and the line of What is new; `en_us395.json` is this folder's own copy of the American spellings.
+  `t_pages395.js` tests it on test copies that trust an owner key the test makes; `release395.py` writes it into the four.
 
 ## make/: the build that takes in a newer Ingenium (optional)
 
