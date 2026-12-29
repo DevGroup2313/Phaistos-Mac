@@ -91,6 +91,15 @@ the way Carpe Diem's and The Forge's changes are made. A pass reads nothing of I
   lines of What is new in the eight languages (`lines397.py`, the Kreyol a best effort). `t_opes397.py` tests the computer's side (45
   checks; with --real, a real Blender draws a recipe by Day and by Night and an add-on is got from Blender's platform), `t_opes397.js`
   the page (41 checks, by Day and by Night).
+- `passes/phaistos_398` (Phaistos 3.98, 29 December 2026): the sky and the day, at the owner's words ("I want you to make clicking
+  on the live time to open up the Sky page panel instead of the Vesta page on both Ingenium and Clavis and Phaistos", 29 November;
+  "The sky buttons should also be coloured, they look too plain as just white", 29 December). `phx-skyday.css` and `phx-skyday.js`:
+  Phaistos's own copy of the panel, opened by the time in the top bar; each sky key in Phaistos's own colours, in Sky and in Blush,
+  by Day and by Night, raised under the pointer, never light purple; Phaistos's own lines (its welcome, the shapes of the day, the
+  seasons); Clepsydra, which the time opened since 3.8, one key inside it. `page398.json` holds the three changes to the page (the
+  time's old key gives way, and the day colour guard leaves the panel alone). `phaistos398.py` puts it into the page with its words
+  in the seven lists (`words398.py`), American English (`en_us398.json`) and two lines of What is new in the eight languages
+  (`lines398.py`); `release398.py` writes the version lines. `t_sky398.js` tests the page in the four looks and in every language.
 
 ## make/: the build that takes in a newer Ingenium (optional)
 

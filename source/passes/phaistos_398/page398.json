@@ -1,0 +1,14 @@
+[
+ [
+  "function clockKey(e) { if (e) {",
+  "function clockKey(e) { if (W.PhxSkyDay) return; if (e) {"
+ ],
+ [
+  "if (c) { if (c.onclick !== clockKey) c.onclick = clockKey;",
+  "if (c && !W.PhxSkyDay) { if (c.onclick !== clockKey) c.onclick = clockKey;"
+ ],
+ [
+  ".phx-pal,.qsc-screen\")) continue;",
+  ".phx-pal,.qsc-screen,#phxSkyPop,.psky-cg\")) continue;"
+ ]
+]
