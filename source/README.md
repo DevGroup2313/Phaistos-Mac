@@ -118,6 +118,20 @@ the way Carpe Diem's and The Forge's changes are made. A pass reads nothing of I
   there; `places400.py` wires the spots and the pictures (and lays in the ancient cities by Day, once rendered: none yet).
   `phaistos400.py` makes the page, `release400.py` writes it and its three files into the four repositories, `lines400.py` holds
   one line of What is new in the eight languages, and `t_qs400.js` tests the screen by Day and by Night.
+- `passes/phaistos_401` (Phaistos 4.01, 29 December 2026): a quieter rest, at the owner's words ("Performance on every device: no
+  heat, no fans, no battery drain, no lag (all apps)", 28 December). While Clepsydra runs, the time in the top bar is painted every
+  second; since 3.98 the sky and the day wrote the time's sky sign and title again at each of those seconds, which woke the page at
+  rest too. `page401.json` holds the one change to the page's sky and the day: each part is written only when it changes. The
+  countdown's numbers (on Clepsydra's timer key and on its own page) also change every second, and Phaistos's watcher of the whole
+  page set its whole dressing of the page going again for each of them; their changes are now passed over, and every other change
+  is dressed as before. The pass also brings the change held since 3.96: the Golden Tripod's live fire and Fabrica's two bead
+  drawings ask the device for its power-saving graphics chip, as every other 3D drawing in Phaistos already did (the look does not
+  change). That fire burns only in the simpler tripod, which Home shows where its 3D tripod cannot be drawn. `phaistos401.py` makes
+  the three changes, checks that every WebGL drawing in the page asks for the power-saving chip, and adds two lines of What is new
+  in the eight languages (`lines401.py`, `en_us401.json`); `release401.py` writes the version lines. `t_rest401.js` counts the
+  page's wakes at rest with Clepsydra running (with `--before`, beside 4.00's), and checks the sky sign, the 3D tripod, then the
+  fire's request by Day and by Night on a second visit as from a device that cannot draw the 3D tripod, and What is new in every
+  language; `t_sky401.js` checks the sky and the day again, as `t_sky398.js` did.
 
 ## make/: the build that takes in a newer Ingenium (optional)
 
