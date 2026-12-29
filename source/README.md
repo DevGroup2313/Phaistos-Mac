@@ -70,6 +70,14 @@ the way Carpe Diem's and The Forge's changes are made. A pass reads nothing of I
   stays open for everyone). `phx-pages.js` and `phx-pages.css` are the module and its four looks; `lines395.py` holds its words in
   the seven languages and the line of What is new; `en_us395.json` is this folder's own copy of the American spellings.
   `t_pages395.js` tests it on test copies that trust an owner key the test makes; `release395.py` writes it into the four.
+- `passes/phaistos_396` (Phaistos 3.96, 29 December 2026): the browser, quicker and surer, at the owner's list ("Browsers in Ingenium
+  and Phaistos: find why they are slow and sometimes fail to open sites, and fix it"). Measured first on GitHub's Mac and a Windows
+  machine through the same tab host: every front page opened, one at a time, as fast as a plain web view; but twelve sites asked for at
+  once took 38 seconds on the Mac, and "Reopen them" asked for every tab of last time at once. `browser_sleep396.py`: the tabs from last
+  time come back asleep, each opened only when it is first shown. `browser_typed396.py`: a site typed by its name alone is tried as
+  https:// first and, if that cannot be reached, as http:// once, marked not secure. Two lines of What is new in the eight languages
+  (`lines396.py`, the Kreyol a best effort); `t_browser396.js` tests it (31 checks, by Day and by Night); `release396.py` writes it into
+  the four.
 
 ## make/: the build that takes in a newer Ingenium (optional)
 
