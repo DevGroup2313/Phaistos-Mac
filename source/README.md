@@ -132,6 +132,12 @@ the way Carpe Diem's and The Forge's changes are made. A pass reads nothing of I
   page's wakes at rest with Clepsydra running (with `--before`, beside 4.00's), and checks the sky sign, the 3D tripod, then the
   fire's request by Day and by Night on a second visit as from a device that cannot draw the 3D tripod, and What is new in every
   language; `t_sky401.js` checks the sky and the day again, as `t_sky398.js` did.
+- `passes/phaistos_402` (Phaistos 4.02, 29 December 2026): the Quiet Screen's ancient cities by Day. Alexandria, Thebes, Babylon,
+  Tenochtitlan, Angkor, a Minoan town and Numenor were rendered by Night only, so by Day their Night picture stood under a day sky;
+  each was rendered again in Blender by daylight on GitHub's machines (Ingenium's day tools), on the very rows of its Night picture.
+  `places402.py` lays each Day picture (WebP) and its sun into its city's block, `phaistos402.py` makes the page, `release402.py`
+  writes it into the four repositories, `lines402.py` holds one line of What is new in the eight languages, and `t_days402.js` checks
+  that each city carries its Day picture, the size of its Night one, by Day and by Night, with no page error.
 
 ## make/: the build that takes in a newer Ingenium (optional)
 
