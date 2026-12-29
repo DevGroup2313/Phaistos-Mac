@@ -64,6 +64,18 @@ BUILDS="$(printf '%s\n' "$PREV" | grep '^\* Build ' | grep -v -F "($WHO)" || tru
 if [ -n "${INGENIUM_VERSION:-}" ]; then
   BUILDS="$(printf '%s\n%s\n' "$BUILDS" "* Build **${INGENIUM_VERSION}** ($WHO), from \`${GITHUB_SHA:0:7}\`" | sed '/^$/d' | sort)"
 fi
+# 29 December 2026 (her rule: each device's newest build, named "<App> <version or build> for <device> (<date>)"): while the two kinds
+# of Mac hold builds of different versions, the name gives each with its own, this build's first: "Ingenium 9.06 for Intel Macs, and
+# 9.04 for Apple silicon Macs (latest build, ...)". Until now it took the version of whichever build came last, so it read 9.06 while
+# the Apple silicon file was still 9.04. When both are of one version, it stays "Ingenium 9.06 for Mac (latest build, ...)".
+_T=""
+while IFS= read -r b; do
+  bp="$(printf '%s' "$b" | sed -n 's/^\* Build \*\*[^*]*\*\* (\([^)]*\)).*/\1/p')"
+  bv="$(printf '%s' "$b" | sed -n 's/^\* Build \*\*\([^*]*\)\*\*.*/\1/p' | cut -d. -f1-2)"
+  [ -n "$bp" ] && [ -n "$bv" ] && [ "$bp" != "$WHO" ] || continue
+  [ " $bv" = "$_V" ] || _T="$_T, and $bv for $bp Macs"
+done <<< "$BUILDS"
+if [ -n "$_T" ] && [ "$PLATFORM" = "Mac" ] && [ "$WHO" != "$PLATFORM" ]; then TITLE="$APP$_V for $WHO Macs$_T (latest build, $_DAY)"; fi
 ALL="$( (gh release view "$TAG" --json assets --jq '.assets[].name' 2>/dev/null || true; printf '%s' "$THIS_RUN") | sed '/^$/d' | sort -u)"
 # 29 December 2026: each Mac zip's size is read from the release itself (in GitHub's units, as its list of files shows them), with
 # the room a Mac needs to unpack it: the zip, plus the app it unpacks, rounded up to the next half GB. Measured on 29 December
