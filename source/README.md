@@ -145,6 +145,13 @@ the way Carpe Diem's and The Forge's changes are made. A pass reads nothing of I
   `phaistos403.py` makes the page (the patch, Phaistos's own sky colours and its purple guard, the panel's words in the eight languages),
   `release403.py` writes it into the four repositories, `lines403.py` holds one line of What is new, and `t_sky403.js` checks the four
   looks (both Day skies), the panel's choice and that no colour of the sky is in purple's hues.
+- `passes/phaistos_404` (Phaistos 4.04, 29 December 2026): Babylon refined, across the water on Home. The city rendered again in
+  Blender by `make/cities/babylon9.py` (the layout she approved kept): richer houses, and the sapphire night (a bluer moon; the gate,
+  the friezes and the tower's shrine glowing softly blue). `phaistos404.py` lays its six planes (`make/renders/city`) into the page,
+  makes the northern lights over the city faint (0.15) and the Milky Way richer, and keeps every colour the Quiet Screen draws out of
+  purple's hues in every light of the hour (4.03's own tests found a faint lavender in the evening light); `release404.py` writes it
+  into the four repositories, `lines404.py` holds one line of What is new, and `t_home404.js` checks the Home head in the four looks
+  (`../phaistos_403/t_sky403.js` still checks the Quiet Screen's sky, now in the evening light too).
 
 ## make/: the build that takes in a newer Ingenium (optional)
 

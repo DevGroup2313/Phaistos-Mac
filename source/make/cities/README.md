@@ -33,3 +33,17 @@ wide band (160 degrees across) by day and by night, and pool.js draws it behind 
 
 The scanned models are Poly Haven's (public domain, CC0), in `/home/user/tools/assets/models/<name>/<name>.blend`: island_tree_01,
 island_tree_02, tree_small_02, othonna_cerarioides, searsia_burchellii, ceramic_pot and planter_pot_clay. The textures are the four above.
+
+## Babylon refined (Phaistos 4.04, 29 December 2026)
+
+Her words, of the city she saw before: "Your preview is in the right direction so please continue to refine Babylon with richer houses,
+moving the gardens and creating the night version of this beautiful sapphire city". She approved the previews ("Release Babylon 4.04").
+
+- `babylon9.py`: the city of `babylon7.py` (its layout kept: every new detail draws from its own random sequence, `RR`), with richer
+  houses (more colours of plaster, painted door frames and lower bands, friezes of blue glazed brick edged in white, ivy falling from the
+  roofs as one mesh of its own with its UVs, gardens and pergolas on the roofs) and the sapphire night (`GLAZEGLOW`: the glazed brick,
+  the friezes and the tower's shrine glowing softly in their own blue).
+- The two bands Home carries, rendered with it at 8192 by 656 (latitude -3.2 to 9.6, 128 samples):
+  midday `SUNAZ=116 SUNEL=31 SUNSTR=4.2 SKYSTR=0.30 EXPO=0 ... day pano`; the sapphire night `SUNAZ=140 SUNEL=28 SUNSTR=0.95
+  MOONCOL=0.46,0.62,1.0 NIGHTSKY=0.010,0.022,0.065 GLAZEGLOW=0.45 WINFRAC=0.55 WINSTR=2.4 LAMPK=0.75 EXPO=0.7 ... night pano`;
+  then `exr2npy.py` and `pack_city.py` into `../renders/city` (406 KB in all).

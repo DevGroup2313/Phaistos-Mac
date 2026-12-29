@@ -19,7 +19,8 @@
    the hills of Crete laid down to a flat plain behind it, the head's own haze in each of the four looks. Dragged across the water it is
    looked along (the eye walks round the tripod, the city and the sun stay where they are); it never moves on its own or under a passing
    pointer (her words, of an earlier head: "the landscape's floor moves on the Welcome card and its throwing me off"). By night: its lamps,
-   glowing stars, a shooting star now and then, and faint northern lights in green, teal and rose (never purple). */
+   glowing stars, a shooting star now and then, and faint northern lights in green, teal and rose (never purple); 4.04 (Babylon
+   refined, the sapphire night): the northern lights fainter over the city (0.15), so the stars and the Milky Way lead, the Milky Way richer. */
 (function (W) {
   "use strict";
   var D = W.document;
@@ -118,7 +119,7 @@
     "    c+=auroraSky(w)*1.65*uAur;c+=cStar*stars(w)*smoothstep(0.035,0.12,up)*1.6;if(uCZ.y>0.5)c+=cStar*meteor(w)*smoothstep(0.03,0.10,up)*2.2;",
     /* Phaistos's own night: the Milky Way across the sky, and the young moon */
     "    float mwd=dot(w,uMw);float band=exp(-mwd*mwd/0.028);vec2 mq=vec2(az*5.0,up*9.0);float lanes=smoothstep(0.48,0.78,fbm(mq*1.6+3.0));",
-    "    c+=cWay*band*(0.12+0.20*fbm(mq*2.3))*(1.0-0.7*lanes)*smoothstep(0.0,0.14,up)*(1.0-0.75*uAur);",
+    "    c+=cWay*band*(0.16+0.30*fbm(mq*2.3))*(1.0-0.7*lanes)*smoothstep(0.0,0.14,up)*(1.0-0.75*uAur);",
     "    float md=dot(w,uMoon);float disc=smoothstep(0.99983,0.99989,md);vec3 off=normalize(uMoon+vec3(0.0105,0.0048,0.0058));",
     "    float shd=smoothstep(0.99984,0.99990,dot(w,off));c+=vec3(1.0,0.97,0.90)*disc*(1.0-shd)*1.6+cStar*disc*shd*0.05;",
     "    c+=cGlow*(pow(max(md,0.0),700.0)*0.5+pow(max(md,0.0),40.0)*0.16)*(1.0-0.6*uAur);}",
@@ -479,7 +480,7 @@
       if (kind === "hearth") { var te = host.querySelector(".phx-t3d"), tn = (te && te.__t3d) || null; if (tn !== T3) { T3 = null; tcv = null; dirty = true; } }
       var r = host.getBoundingClientRect(), key = Math.round(r.width) + "x" + Math.round(r.height) + (T3 ? 1 : 0);
       if (kind === "hearth") cityOn(P);
-      var lk = night() + pal() + CITYON; if (lk !== look) { look = lk; P.look(night(), pal(), CITYON ? 0.35 : false); dirty = true; }
+      var lk = night() + pal() + CITYON; if (lk !== look) { look = lk; P.look(night(), pal(), CITYON ? 0.15 : false); dirty = true; }
       if (kind === "hearth" && T3 && T3.orbit) {   /* 3.35: the eye walking round the tripod, eased toward where she drags it */
         if (TURN.t3 !== T3) { TURN.t3 = T3; TURN.at = 0; }
         var dd = TURN.to - TURN.a; TURN.a = st || Math.abs(dd) < 0.0004 ? TURN.to : TURN.a + dd * (TURN.drag ? 0.55 : 0.25);
