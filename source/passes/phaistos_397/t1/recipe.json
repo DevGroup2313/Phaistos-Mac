@@ -1,0 +1,16 @@
+{"title":"A small temple by the water","size":"head","ground":{"kind":"hills"},
+ "sky":{"kind":"sky","sun":{"height":28,"turn":130}},
+ "objects":[
+  {"shape":"cube","at":[0,6,0.3],"size":[9,5,0.6],"material":"marble"},
+  {"shape":"column","at":[-3.6,4.4,0.6],"size":[1,1,4.2]},{"shape":"column","at":[-1.2,4.4,0.6],"size":[1,1,4.2]},
+  {"shape":"column","at":[1.2,4.4,0.6],"size":[1,1,4.2]},{"shape":"column","at":[3.6,4.4,0.6],"size":[1,1,4.2]},
+  {"shape":"cube","at":[0,6,5.1],"size":[9.4,5.4,0.6],"material":"marble"},
+  {"shape":"pyramid","at":[0,6,6.0],"size":[9.4,5.4,1.2],"material":"terracotta"},
+  {"shape":"sphere","at":[0,1.5,1.2],"size":1.4,"material":"gold"},
+  {"shape":"arch","at":[-9,8,0],"size":[3,0.6,4.2],"material":"stone"},
+  {"shape":"tree","at":[7.5,9,0],"size":[1,1,6]},{"shape":"tree","at":[10,12,0],"size":[1,1,7.5]},{"shape":"tree","at":[-12,14,0],"size":[1,1,6.5]},
+  {"shape":"rock","at":[5,0,0.2],"size":[1.6,1.2,0.9]},
+  {"shape":"cube","at":[2.2,4.4,1.0],"size":[0.4,0.4,0.4],"material":{"preset":"light","glowColor":"#ffcf7a","glow":6}},
+  {"shape":"text","at":[0,-0.5,0],"size":0.9,"text":"Opes","turn":[0,0,0],"material":"lapis"}],
+ "lights":[{"kind":"point","at":[2.2,3.2,1.6],"power":180,"color":"#ffc37a"}],
+ "camera":{"at":[0,-16,4.5],"aim":[0,5,2.6],"lens":32}}

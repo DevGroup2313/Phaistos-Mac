@@ -78,6 +78,19 @@ the way Carpe Diem's and The Forge's changes are made. A pass reads nothing of I
   https:// first and, if that cannot be reached, as http:// once, marked not secure. Two lines of What is new in the eight languages
   (`lines396.py`, the Kreyol a best effort); `t_browser396.js` tests it (31 checks, by Day and by Night); `release396.py` writes it into
   the four.
+- `passes/phaistos_397` (Phaistos 3.97, 29 December 2026): Opes, further, at the owner's approval of the recommendations for Opes ("I
+  approve of all of your recommendations, please build them all into both Ingenium and Phaistos"). `opes_page397.py` (with
+  `opes_page397.js`): the Add-ons on the shelf (A.N.T. Landscape, Sapling Tree Gen, Archimesh, Extra Mesh Objects, Sun Position and
+  LoopTools from extensions.blender.org, each checked against the SHA-256 its list gives; BlenderGIS for a later build); the queue in
+  At work (Pause, Hold, Carry on, Stop), the heat guard (processor cores, the graphics chip) and quiet hours (at night, on mains
+  power); Made in Opes (each work by Day and by Night, its record, three ways to begin one); the room Blender takes and its newer
+  versions on its card. `opes_chat397.html`: Opes's tool in Chat (a scene recipe, never code, asked first, the picture under the
+  answer) and a Tools key in the top bar. `conn397.py`: each connection's pages, Only read, Ask before every change and its uses.
+  `opes_app397.py` (with `opes_scene397.py`, the one script that builds a scene in Blender): the computer app's side, put into
+  `phaistos_app.py` in Phaistos-Mac and Phaistos-Windows by `release397.py`. The words in the seven lists (`words397.py`) and three
+  lines of What is new in the eight languages (`lines397.py`, the Kreyol a best effort). `t_opes397.py` tests the computer's side (45
+  checks; with --real, a real Blender draws a recipe by Day and by Night and an add-on is got from Blender's platform), `t_opes397.js`
+  the page (41 checks, by Day and by Night).
 
 ## make/: the build that takes in a newer Ingenium (optional)
 
