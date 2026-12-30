@@ -222,6 +222,15 @@ it from here.
 Each runs on GitHub's Macs, on this repository's own page, by its workflow in `.github/workflows`, when its folder or its workflow
 changes, or when it is started by hand. Until 27 December 2026 they ran in Ingenium's repository.
 
+- `passes/phaistos_410` (Phaistos 4.10, 30 December 2026): the heads' instruments in the dark red palette's own colours, the armillary
+  sphere set back and moving, Babylon's gate in the Quiet screen's blue. Her words: "The 3D instruments of Phaistos do no take the
+  colour palette of the Blush/Dark red colour theme"; of a first rose version by Day: "please only keep the midnight blue and dark red
+  colours for both Day and Night mode"; and: "the Armillary sphere is too up close and is too rigid and zoomed in. The blue of the
+  Babylon city gate looks off and a different shade from the one of the Quiet Screen page." `inst410.py` (inside the heads' live
+  instruments: a deep garnet and a wine enamel in the dark red palette by Day and by Night; the water clock's water clearer; the
+  armillary framed back, its rings drifting), `gate410.py` (the glazed blue of Home's and Mentes's Babylon, and of their still
+  pictures, moved by Day to the walk's blue as measured: hue 216, saturation 0.73), `phaistos410.py`, `lines410.py`, `release410.py`.
+  A water clock made anew in Blender waits for her choice (`make/heads/instruments/previews/ipv_waterclock2.py`).
 - `mac_phaistos/` (`mac-home-probe.yml`): is the golden tripod drawn on Phaistos's Home in a Mac's web view?
 - `mac_right/` (`mac-right-probe.yml`): what the Mac's web view does with a right press on a sticky note.
 - `mac_speed/` (`mac-speed-probe.yml`): how long a page change takes on an Intel Mac and on one with Apple silicon.
