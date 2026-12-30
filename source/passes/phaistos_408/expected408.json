@@ -1,0 +1,58 @@
+{
+ "sky.day": {
+  "on-rest": "inset 0 -2px 0 rgb(47,106,156),inset 0 1px 0 #fff,inset 0 -1.5px 0 rgba(176,136,44,.12),0 2.5px 0 rgba(160,120,32,.26),0 7px 13px rgba(80,60,15,.1),0 15px 26px rgba(80,60,15,.07)",
+  "on-b": "inset 0 -2px 0 rgb(47,106,156),inset 0 1px 0 #fff,inset 0 -1.5px 0 rgba(176,136,44,.12),0 4px 0 rgba(160,120,32,.28),0 10px 17px rgba(80,60,15,.13),0 20px 34px rgba(80,60,15,.09)",
+  "on-seat": "inset 0 -2px 0 rgb(47,106,156),inset 0 1px 0 #fff,inset 0 -1.5px 0 rgba(176,136,44,.12),0 1px 0 rgba(160,120,32,.26),0 3px 6px rgba(80,60,15,.1)",
+  "off-face": "linear-gradient(180deg,#fff,rgb(242,247,252))",
+  "off-edge": "rgba(40,80,130,.15)",
+  "off-ink-hi": "rgb(37,37,37)",
+  "off-hov": "inset 0 -1.5px 0 rgba(60,50,30,.13),0 3px 0 rgba(60,50,30,.25),0 6px 8px rgba(60,50,30,.18),0 13px 20px rgba(60,50,30,.12)",
+  "off-seat": "inset 0 -1.5px 0 rgba(60,50,30,.13),0 1px 0 rgba(60,50,30,.25),0 2px 3px rgba(60,50,30,.14)",
+  "pi-b": "inset 0 -1px 0 rgba(60,50,30,.1),0 2.5px 0 rgba(60,50,30,.24),0 5px 8px rgba(60,50,30,.16),0 10px 16px rgba(60,50,30,.1)",
+  "pi-seat": "inset 0 1px 2px rgba(60,50,30,.16)",
+  "pi-ink-hi": "rgb(37,37,37)",
+  "on-ink": "rgb(47,106,156)"
+ },
+ "blush.day": {
+  "on-rest": "inset 0 -2px 0 rgb(156,58,80),inset 0 1px 0 #fff,inset 0 -1.5px 0 rgba(176,136,44,.12),0 2.5px 0 rgba(160,120,32,.26),0 7px 13px rgba(80,60,15,.1),0 15px 26px rgba(80,60,15,.07)",
+  "on-b": "inset 0 -2px 0 rgb(156,58,80),inset 0 1px 0 #fff,inset 0 -1.5px 0 rgba(176,136,44,.12),0 4px 0 rgba(160,120,32,.28),0 10px 17px rgba(80,60,15,.13),0 20px 34px rgba(80,60,15,.09)",
+  "on-seat": "inset 0 -2px 0 rgb(156,58,80),inset 0 1px 0 #fff,inset 0 -1.5px 0 rgba(176,136,44,.12),0 1px 0 rgba(160,120,32,.26),0 3px 6px rgba(80,60,15,.1)",
+  "off-face": "linear-gradient(180deg,#fff,rgb(252,245,246))",
+  "off-edge": "rgba(140,60,80,.14)",
+  "off-ink-hi": "rgb(37,37,37)",
+  "off-hov": "inset 0 -1.5px 0 rgba(60,50,30,.13),0 3px 0 rgba(60,50,30,.25),0 6px 8px rgba(60,50,30,.18),0 13px 20px rgba(60,50,30,.12)",
+  "off-seat": "inset 0 -1.5px 0 rgba(60,50,30,.13),0 1px 0 rgba(60,50,30,.25),0 2px 3px rgba(60,50,30,.14)",
+  "pi-b": "inset 0 -1px 0 rgba(60,50,30,.1),0 2.5px 0 rgba(60,50,30,.24),0 5px 8px rgba(60,50,30,.16),0 10px 16px rgba(60,50,30,.1)",
+  "pi-seat": "inset 0 1px 2px rgba(60,50,30,.16)",
+  "pi-ink-hi": "rgb(37,37,37)",
+  "on-ink": "rgb(156,58,80)"
+ },
+ "sky.night": {
+  "on-rest": "inset 0 -2px 0 rgb(211,165,67),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1.5px 0 rgba(2,7,16,.3),0 2px 0 rgb(3,13,30),0 8px 15px rgba(2,7,16,.45),0 17px 30px rgba(2,7,16,.35)",
+  "on-b": "inset 0 -2px 0 rgb(211,165,67),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1.5px 0 rgba(2,7,16,.3),0 3.5px 0 rgb(3,13,30),0 11px 20px rgba(2,7,16,.52),0 22px 38px rgba(2,7,16,.42)",
+  "on-seat": "inset 0 -2px 0 rgb(211,165,67),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1.5px 0 rgba(2,7,16,.3),0 1px 0 rgb(3,13,30),0 3px 7px rgba(2,7,16,.45)",
+  "off-face": "linear-gradient(180deg,rgb(15,36,74),rgb(8,23,51))",
+  "off-edge": "rgba(156,195,230,.16)",
+  "off-ink-hi": "rgb(238,243,250)",
+  "off-hov": "inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(5,14,31,.45),0 3px 0 rgba(5,14,31,.75),0 6px 8px rgba(5,14,31,.52),0 13px 20px rgba(5,14,31,.4)",
+  "off-seat": "inset 0 1px 0 rgba(255,255,255,.06),inset 0 -1px 0 rgba(5,14,31,.45),0 1px 0 rgba(5,14,31,.75),0 2px 3px rgba(5,14,31,.45)",
+  "pi-b": "inset 0 1px 0 rgba(255,255,255,.07),inset 0 -1px 0 rgba(5,14,31,.4),0 2.5px 0 rgba(5,14,31,.75),0 5px 8px rgba(5,14,31,.5),0 10px 16px rgba(5,14,31,.36)",
+  "pi-seat": "inset 0 1px 3px rgba(2,7,16,.6)",
+  "pi-ink-hi": "rgb(238,243,250)",
+  "on-ink": "rgb(211,165,67)"
+ },
+ "blush.night": {
+  "on-rest": "inset 0 -2px 0 rgb(211,165,67),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1.5px 0 rgba(9,1,1,.3),0 2px 0 rgb(17,2,3),0 8px 15px rgba(9,1,1,.45),0 17px 30px rgba(9,1,1,.35)",
+  "on-b": "inset 0 -2px 0 rgb(211,165,67),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1.5px 0 rgba(9,1,1,.3),0 3.5px 0 rgb(17,2,3),0 11px 20px rgba(9,1,1,.52),0 22px 38px rgba(9,1,1,.42)",
+  "on-seat": "inset 0 -2px 0 rgb(211,165,67),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1.5px 0 rgba(9,1,1,.3),0 1px 0 rgb(17,2,3),0 3px 7px rgba(9,1,1,.45)",
+  "off-face": "linear-gradient(180deg,rgb(45,5,8),rgb(30,3,5))",
+  "off-edge": "rgba(252,246,218,.11)",
+  "off-ink-hi": "rgb(246,237,237)",
+  "off-hov": "inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(18,2,3,.45),0 3px 0 rgba(18,2,3,.75),0 6px 8px rgba(18,2,3,.52),0 13px 20px rgba(18,2,3,.4)",
+  "off-seat": "inset 0 1px 0 rgba(255,255,255,.06),inset 0 -1px 0 rgba(18,2,3,.45),0 1px 0 rgba(18,2,3,.75),0 2px 3px rgba(18,2,3,.45)",
+  "pi-b": "inset 0 1px 0 rgba(255,255,255,.07),inset 0 -1px 0 rgba(18,2,3,.4),0 2.5px 0 rgba(18,2,3,.75),0 5px 8px rgba(18,2,3,.5),0 10px 16px rgba(18,2,3,.36)",
+  "pi-seat": "inset 0 1px 3px rgba(9,1,1,.6)",
+  "pi-ink-hi": "rgb(246,237,237)",
+  "on-ink": "rgb(211,165,67)"
+ }
+}

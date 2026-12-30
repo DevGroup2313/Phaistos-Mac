@@ -165,6 +165,17 @@ the way Carpe Diem's and The Forge's changes are made. A pass reads nothing of I
   page, `words406.py` holds their words in the seven other lists, `lines406.py` one line of What is new in the eight languages.
   `t_blenders406.py` tests the computer app's side (with stand-in Blenders; with `--real`, Blender 5.0.1 for Linux got for real),
   `t_opes406.js` the page, by Day and by Night.
+- `passes/phaistos_408` (Phaistos 4.08, 30 December 2026): the chosen tab, a conversation's title and the memory gauge rise under
+  the pointer, the owner's choice B on the preview of the keys that only changed colour ("B, like other tabs"; "I approve of the
+  preview, please build it into the app", 29 December). Each is calm at rest, rises 2 pixels with a deeper shadow and seats 1 pixel
+  when pressed: the chosen tab keeps its own face, ink and underline; the title rises on a plate of an unchosen tab's face, edge and
+  shadow, and still renames when pressed; as in the preview, the plate hugs the title's words, so on Chat the title no longer
+  stretches across its bar, and every other key in the bar stays where it was; the gauge rises on the same face, its words in the
+  ink an unchosen tab takes under the pointer, and still opens its Context card. By Day and by Night in every palette (Blush by
+  Night in its wine); Minimal motion and less motion keep the shadows without the movement; Flat depth keeps Phaistos's flat
+  shadows; a touch screen shows the press only. Built on 4.07 as it was released. `keys408.py` (the style), `phaistos408.py` (the
+  pass), `lines408.py` (What is new in the eight languages), `release408.py`; `t_keys408.js` moves a real pointer over each key in
+  Sky, Blush and Peach, by Day and by Night, against the preview's own values (`expected408.json`).
 
 ## make/: the build that takes in a newer Ingenium (optional)
 
