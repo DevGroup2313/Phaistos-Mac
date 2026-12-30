@@ -176,6 +176,14 @@ the way Carpe Diem's and The Forge's changes are made. A pass reads nothing of I
   shadows; a touch screen shows the press only. Built on 4.07 as it was released. `keys408.py` (the style), `phaistos408.py` (the
   pass), `lines408.py` (What is new in the eight languages), `release408.py`; `t_keys408.js` moves a real pointer over each key in
   Sky, Blush and Peach, by Day and by Night, against the preview's own values (`expected408.json`).
+- `passes/phaistos_409` (Phaistos 4.09, 30 December 2026): the name on the browser page in the logo's gold. Her words: "The Phaistos
+  title is written in white on the web browser page instead of the gold colour of the logo, please fix that". The name PHAISTOS
+  beside the Phi at the head of the browser page took the strip's ink (near white by Night, a deep blue by Day); it now takes the
+  very gold of Phaistos's name beside the Phi in the side bar (the same gradient of the metal's own colours, so it follows the metal
+  chosen in Display), with the same fine edge and soft shadow, in every palette, by Day and by Night. The name stays a name, never a
+  key: Phaistos marks a button whose face holds gold as a gold key, and the style keeps that border and raised shadow off it.
+  `phaistos409.py` (the style and the pass), `lines409.py` (What is new in the eight languages), `release409.py`; `t_bname409.js`
+  (32 checks in Sky, Blush and Peach, by Day and by Night, under the pointer, and with another metal; the 4.08 page fails them).
 
 ## make/: the build that takes in a newer Ingenium (optional)
 
