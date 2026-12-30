@@ -231,6 +231,15 @@ changes, or when it is started by hand. Until 27 December 2026 they ran in Ingen
   armillary framed back, its rings drifting), `gate410.py` (the glazed blue of Home's and Mentes's Babylon, and of their still
   pictures, moved by Day to the walk's blue as measured: hue 216, saturation 0.73), `phaistos410.py`, `lines410.py`, `release410.py`.
   A water clock made anew in Blender waits for her choice (`make/heads/instruments/previews/ipv_waterclock2.py`).
+- `passes/phaistos_411` (Phaistos 4.11, 30 December 2026): the water clock made in Blender, a true gold and a true dark red. Her words:
+  "Please build the new water clock into the Phaistos app but you are regressing the other designs. The gold and the overall cards are
+  all crappy looking ... The gold is too faded and the red is now pink what even is this???" The live instruments' colours were given
+  as sRGB but read by the page's three.js as linear, which faded the gold and pinked the garnet: `inst411.py` converts them (the gold
+  0xd9a441, its paler 0xe2bb63, the bronze 0xc27a3c; the garnet's texture darker and without its pink sheen; the wine enamel 0x4a0d1e),
+  and makes the water clock the very pictures rendered in Blender (`make/heads/instruments/previews/ipv_waterclock2.py`, warmer gold
+  WC_GOLD 1.0,0.64,0.22) before the head's own picture, at six levels (none to five models chosen), in each palette by Day and by Night;
+  a press runs the stream a level higher for three and a half seconds of the clock and names the model. `pics411.py` (the 24 renders
+  as WebP), `phaistos411.py`, `lines411.py`, `release411.py`, `t_wc411.js` (25 checks).
 - `mac_phaistos/` (`mac-home-probe.yml`): is the golden tripod drawn on Phaistos's Home in a Mac's web view?
 - `mac_right/` (`mac-right-probe.yml`): what the Mac's web view does with a right press on a sticky note.
 - `mac_speed/` (`mac-speed-probe.yml`): how long a page change takes on an Intel Mac and on one with Apple silicon.

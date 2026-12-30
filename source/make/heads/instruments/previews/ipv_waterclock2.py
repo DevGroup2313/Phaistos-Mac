@@ -311,7 +311,8 @@ def text_on_glass(txt, z, angle_mid, size, mat, depth=0.0016, out=0.0012):
 
 
 def build():
-    g, gp = gold_mat(), gold_mat('gilt pale', 0.24, (0.98, 0.80, 0.48))
+    tone = tuple(float(v) for v in os.environ.get('WC_GOLD', '1.0,0.64,0.22').split(','))     # (4.11) a warmer, fuller gold, as the heads' other instruments now have
+    g, gp = gold_mat('gilt', 0.17, tone), gold_mat('gilt pale', 0.24, (min(1.0, tone[0]), min(1.0, tone[1] * 1.12), min(1.0, tone[2] * 1.45)))
     st, en, gl, wa, air = stone_mat(), enamel_mat(), glass_mat(), water_mat(), air_mat()
     img = spiral_band_image(os.path.join(os.path.dirname(OUT), '_spiral_band.png'))
     bm = band_mat(img, en)
