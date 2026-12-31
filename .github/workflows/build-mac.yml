@@ -337,6 +337,51 @@ jobs:
           ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/lite/${APP_FILE}.app" "$RUNNER_TEMP/${APP_FILE}-${{ matrix.zip }}.zip"
           ls -la "$RUNNER_TEMP"/*.zip
 
+      # 4.13 (31 December 2026): Phaistos Full, a Mac app made beside the Master edition with every build. Her words (30 December 2026):
+      # "Phaistos's Full and Master editions built and downloadable"; "I have no idea what the Full and Master edition of the Phaistos
+      # app looks like". The Master edition is the app above. Phaistos Full is the same page without the Author Studio and Selling these
+      # pages, made from this repository's own phaistos.html (stamped above) by tools/make_full.py. It is Phaistos itself (the same
+      # name, id and data folder), as Ingenium Full is Ingenium, so it takes the Master edition's place on a Mac that has it. It carries
+      # the engine and not the built-in models (it downloads them the first time it opens), and its own engine must start before it is
+      # published. If it cannot be made, that is said, and the Master edition is published all the same.
+      - name: Build Phaistos Full for this Mac
+        id: full
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          echo "### Phaistos Full, a Mac app of its own ($INGENIUM_CHIP)" >> "$GITHUB_STEP_SUMMARY"
+          W="$RUNNER_TEMP/ed-full"; rm -rf "$W"; mkdir -p "$W"
+          # the repository as it was built above (its spec, tools and carried files), without its builds and its engines (put in below)
+          for x in * .[!.]*; do
+            case "$x" in dist|build|.git|engine|engine-next) ;; *) if [ -e "$x" ]; then cp -R "$x" "$W/"; fi ;; esac
+          done
+          python3 tools/make_full.py phaistos.html "$W/phaistos.html" | tee -a "$GITHUB_STEP_SUMMARY"
+          if ! ( cd "$W" && INGENIUM_VERSION="$INGENIUM_VERSION" python3 -m PyInstaller --noconfirm --clean phaistos.spec ) > "$RUNNER_TEMP/ed-full.log" 2>&1; then
+            tail -40 "$RUNNER_TEMP/ed-full.log"; echo "::error::Phaistos Full could not be built"; exit 1
+          fi
+          A="$W/dist/${APP_FILE}.app"
+          [ -d "$A" ] || { tail -40 "$RUNNER_TEMP/ed-full.log"; echo "::error::Phaistos Full was not made"; exit 1; }
+          NEXT=""; if [ -f "engine-next/${{ matrix.plat }}/llama-server" ]; then NEXT="$PWD/engine-next/${{ matrix.plat }}"; fi
+          ENGINE_NEXT="$NEXT" bash tools/finish_mac_app.sh "$A" "$PWD/engine/${{ matrix.plat }}"
+          # its own engine must start, as the Master edition's app alone must
+          "$A/Contents/MacOS/${APP_FILE}" --selftest-model none --selftest-out "$RUNNER_TEMP/ed-full.json"
+          python3 -c "import json,sys;r=json.load(open(sys.argv[1]));sys.exit(0 if r.get('ok') else 1)" "$RUNNER_TEMP/ed-full.json" \
+            || { cat "$RUNNER_TEMP/ed-full.json"; echo "::error::Phaistos Full did not start its engine"; exit 1; }
+          WANT_ID="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "dist/${APP_FILE}.app/Contents/Info.plist")"
+          GOT_ID="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$A/Contents/Info.plist")"
+          [ "$GOT_ID" = "$WANT_ID" ] || { echo "::error::Phaistos Full has the id $GOT_ID, not the Master edition's $WANT_ID"; exit 1; }
+          codesign --force --sign - --timestamp=none "$A"
+          Z="$RUNNER_TEMP/Phaistos-Full-${{ matrix.zip }}.zip"
+          ditto -c -k --sequesterRsrc --keepParent "$A" "$Z"
+          echo "* $(basename "$Z"): $(( ($(stat -f%z "$Z") + 524288) / 1048576 )) MB; it starts its own engine; the app ${APP_FILE}.app, id $GOT_ID (Phaistos itself, so it takes the Master edition's place on a Mac that has it)" >> "$GITHUB_STEP_SUMMARY"
+          rm -rf "$W"
+
+      - name: When Phaistos Full could not be built, say so
+        if: steps.full.outcome == 'failure'
+        run: |
+          echo "::warning::Phaistos Full could not be built for $INGENIUM_CHIP Macs: the Master edition is published"
+          echo "* **Phaistos Full could not be built this time** (see the step above); the Master edition is published." >> "$GITHUB_STEP_SUMMARY"
+
       # 29 December 2026, the owner's standing rule: every app downloads the same way, so each build's page keeps the app under Artifacts
       - name: Keep the app with this build (under Artifacts on this page, as the owner's other apps keep theirs)
         continue-on-error: true
@@ -347,12 +392,24 @@ jobs:
           if-no-files-found: warn
           compression-level: 0
 
+      - name: Keep Phaistos Full with this build (under Artifacts)
+        if: steps.full.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24
+        with:
+          name: phaistos-full-${{ matrix.zip }}
+          path: ${{ runner.temp }}/Phaistos-Full-${{ matrix.zip }}.zip
+          if-no-files-found: warn
+          compression-level: 0
+
       - name: Publish to Releases
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -- "$RUNNER_TEMP/${APP_FILE}-${{ matrix.zip }}.zip" "${APP_FILE}-${{ matrix.zip }}.zip"
           if [ -d "dist/${APP_FILE}.app/Contents/Resources/models" ]; then set -- "$@" "$RUNNER_TEMP/${APP_FILE}-${{ matrix.zip }}-with-models.zip" "${APP_FILE}-${{ matrix.zip }}-with-models.zip"; fi
+          # 4.13: Phaistos Full, beside the Master edition (made above)
+          if [ -f "$RUNNER_TEMP/Phaistos-Full-${{ matrix.zip }}.zip" ]; then set -- "$@" "$RUNNER_TEMP/Phaistos-Full-${{ matrix.zip }}.zip" "Phaistos-Full-${{ matrix.zip }}.zip"; fi
           # R74: the name used before the app alone became the main download is retired
           OBSOLETE="${APP_FILE}-${{ matrix.zip }}-no-model.zip" bash tools/publish_release.sh Mac "$@"
 
@@ -361,3 +418,4 @@ jobs:
         run: |
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "**Download:** [the Releases page](https://github.com/${GITHUB_REPOSITORY}/releases/latest) · or **phaistos-${{ matrix.zip }}** under Artifacts on this page" >> "$GITHUB_STEP_SUMMARY"
+          echo "Phaistos Full: **Phaistos-Full-${{ matrix.zip }}.zip** on [the Releases page](https://github.com/${GITHUB_REPOSITORY}/releases/latest) · or **phaistos-full-${{ matrix.zip }}** under Artifacts on this page" >> "$GITHUB_STEP_SUMMARY"

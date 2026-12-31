@@ -1,0 +1,28 @@
+# Phaistos 4.13: What is new, in Phaistos's eight languages (French takes the page's own space before : ; ? !, put in by the pass).
+# The first line stands in both editions; the second speaks of the Master edition's own parts, and make_full.py leaves it out of Phaistos Full.
+NEWS = [
+ {"en": "Phaistos now comes in two editions, made with every build for Mac, Windows, iPhone and iPad, and Fire: the Master edition and Phaistos Full.",
+  "fr": "Phaistos existe désormais en deux éditions, faites à chaque version pour Mac, Windows, iPhone et iPad, et Fire : l’édition Master et Phaistos Full.",
+  "ht": "Phaistos gen de edisyon kounye a, ki fèt ak chak vèsyon pou Mac, Windows, iPhone ak iPad, ak Fire: edisyon Master la ak Phaistos Full.",
+  "es": "Phaistos tiene ahora dos ediciones, hechas con cada versión para Mac, Windows, iPhone y iPad, y Fire: la edición Master y Phaistos Full.",
+  "pt": "O Phaistos agora tem duas edições, feitas a cada versão para Mac, Windows, iPhone e iPad, e Fire: a edição Master e o Phaistos Full.",
+  "it": "Phaistos ora ha due edizioni, fatte a ogni versione per Mac, Windows, iPhone e iPad, e Fire: l’edizione Master e Phaistos Full.",
+  "nl": "Phaistos heeft nu twee edities, bij elke versie gemaakt voor Mac, Windows, iPhone en iPad, en Fire: de Master-editie en Phaistos Full.",
+  "de": "Phaistos gibt es jetzt in zwei Ausgaben, mit jeder Version gemacht für Mac, Windows, iPhone und iPad und Fire: die Master-Ausgabe und Phaistos Full."},
+ {"en": "The Master edition is yours, with the Author Studio and Selling these pages. Phaistos Full is the same Phaistos without them, for the people you give it to.",
+  "fr": "L’édition Master est la vôtre, avec l’Atelier de l’auteur et Vendre ces pages. Phaistos Full est le même Phaistos sans eux, pour les personnes à qui vous le donnez.",
+  "ht": "Edisyon Master la se pa w, ak Atelye otè a ak Vann paj sa yo. Phaistos Full se menm Phaistos la san yo, pou moun ou ba li yo.",
+  "es": "La edición Master es la tuya, con el Estudio de autor y Vender estas páginas. Phaistos Full es el mismo Phaistos sin ellos, para las personas a quienes se lo das.",
+  "pt": "A edição Master é a sua, com o Estúdio de autor e Vender estas páginas. O Phaistos Full é o mesmo Phaistos sem eles, para as pessoas a quem você o dá.",
+  "it": "L’edizione Master è la tua, con lo Studio d’autore e Vendere queste pagine. Phaistos Full è lo stesso Phaistos senza di essi, per le persone a cui lo dai.",
+  "nl": "De Master-editie is van jou, met de Auteursstudio en Deze pagina’s verkopen. Phaistos Full is dezelfde Phaistos zonder die twee, voor de mensen aan wie je hem geeft.",
+  "de": "Die Master-Ausgabe gehört dir, mit dem Autorenstudio und Diese Seiten verkaufen. Phaistos Full ist dasselbe Phaistos ohne beides, für die Menschen, denen du es gibst."},
+ {"en": "The Author Studio is on the top bar as Studio, between Display and About, and stays there; it has a room of its own in Settings, and a step in the tour.",
+  "fr": "L’Atelier de l’auteur est dans la barre du haut, sous le nom Atelier, entre Affichage et À propos, et il y reste ; il a sa propre pièce dans Réglages, et une étape dans la visite.",
+  "ht": "Atelye otè a nan ba anwo a, ak non Atelye, ant Afichaj ak Konsènan, epi li rete la; li gen pwòp pyès pa l nan Reglaj, ak yon etap nan vizit la.",
+  "es": "El Estudio de autor está en la barra superior como Estudio, entre Visualización y Acerca de, y se queda allí; tiene una sala propia en Ajustes y un paso en la visita.",
+  "pt": "O Estúdio de autor fica na barra superior como Estúdio, entre Exibição e Sobre, e permanece lá; tem uma sala própria em Configurações e uma etapa no tour.",
+  "it": "Lo Studio d’autore è nella barra in alto come Studio, tra Visualizzazione e Informazioni, e ci resta; ha una stanza tutta sua in Impostazioni e un passo nella visita.",
+  "nl": "De Auteursstudio staat in de bovenste balk als Studio, tussen Weergave en Over, en blijft daar; hij heeft een eigen kamer in Instellingen en een stap in de rondleiding.",
+  "de": "Das Autorenstudio steht in der oberen Leiste als Studio, zwischen Anzeige und Über, und bleibt dort; es hat einen eigenen Raum in den Einstellungen und einen Schritt im Rundgang."},
+]
