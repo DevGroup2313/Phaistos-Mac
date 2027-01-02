@@ -1,0 +1,15 @@
+// node stills.js URL OUT pal theme : each instrument as its head draws it at rest, without the city, for the page to show until it is drawn
+const { chromium } = require('playwright'); const fs = require('fs');
+(async () => { const [url, out, pal, th] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true });
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const p = await (await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1.4 })).newPage();
+  await p.goto(url, { waitUntil: 'commit', timeout: 300000 }); await p.waitForFunction(() => window.__ingReady === true, null, { timeout: 90000, polling: 200 }); await p.waitForTimeout(1500);
+  const cb = await p.$('input[type=checkbox]:visible'); if (cb) { await cb.check(); await p.waitForTimeout(200); const g = await p.$('button:has-text("I agree")'); if (g) await g.click(); await p.waitForTimeout(900); }
+  const k = p.locator('button,[role=button]').filter({ hasText: 'Opens straight away' }).first(); if (await k.count()) await k.click(); await p.waitForTimeout(900);
+  await p.evaluate(([t, pl]) => { state.theme = t; applyTheme(); try { tourEnd(); } catch (e) {} document.documentElement.setAttribute('data-phx-pal', pl); saveState(); }, [th, pal]); await p.waitForTimeout(500); await p.mouse.move(3, 890);
+  for (const pg of ['models', 'blend', 'guide', 'settings']) { await p.evaluate((n) => { go(n); window.scrollTo(0, 0); }, pg); await p.waitForTimeout(1300);
+    for (const id of await p.evaluate((pg) => PhxInst3D.list(pg), pg)) { await p.evaluate(([pg, id]) => PhxInst3D.choose(pg, id), [pg, id]); await p.waitForTimeout(1500);
+      const u = await p.evaluate(async (pg) => { const H = PhxInst3D.heads()[pg]; for (let i = 0; i < 40; i++) { H.dirty = 2; H.live = true; const d = await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => { const c = H.stage.querySelector('canvas'); const o = document.createElement('canvas'); o.width = c.width; o.height = c.height; const x = o.getContext('2d'); x.drawImage(c, 0, 0);
+          const w = H.box.querySelector('.phx-wc415'); const q = x.getImageData(0, 0, o.width, o.height).data; let n = 0; for (let j = 3; j < q.length; j += 400) if (q[j] > 20) n++; r({ n, u: o.toDataURL('image/png'), w: w && w.style.backgroundImage, s: [o.width, o.height] }); }))); if (d.n > 50) return d; await new Promise(r => setTimeout(r, 120)); } return null; }, pg);
+      if (!u) { console.log(id, 'nothing drawn'); continue; } fs.writeFileSync(out + '/' + id + '_' + (pal === 'blush' ? 'blush_' : '') + th + '.png', Buffer.from(u.u.split(',')[1], 'base64')); if (u.w) fs.writeFileSync(out + '/' + id + '_' + (pal === 'blush' ? 'blush_' : '') + th + '.clock.webp', Buffer.from(u.w.replace(/^url\(["']?|["']?\)$/g, '').split(',')[1], 'base64')); console.log(id, u.s.join('x')); } }
+  console.log('done'); await b.close(); })().catch(e => { console.log('FAILED', e.message.slice(0, 600)); process.exit(1); });
